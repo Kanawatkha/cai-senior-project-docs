@@ -13,3 +13,10 @@ research/papers/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# แบบเสนอหัวข้อที่กรอกแล้ว (มีชื่อหน่วยงานและลายเซ็น) ไม่ขึ้น repo สาธารณะ เก็บเฉพาะต้นฉบับเปล่า
+submission/*.pdf
+!submission/CEAI-P1-01_Project_Proposal_Fillable.pdf
+
+# สไลด์ประกอบการสอนของรายวิชา (ไม่เผยแพร่)
+reference/07 Genetic Algorithms.pptx
