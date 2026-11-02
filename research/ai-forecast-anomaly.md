@@ -1,6 +1,6 @@
 # ค้นคว้าส่วน AI: พยากรณ์ปริมาณการใช้ยาเสพติดให้โทษ และตรวจจับรายการผิดปกติ
 
-ค้นและอ่านเมื่อ 2026-10-28 จาก PubMed, PubMed Central, Google Scholar, Crossref, IEEE Xplore, ScienceDirect, SpringerLink, arXiv, ThaiJO และตำรา *Forecasting: Principles and Practice* (ฉบับที่ 3)
+ค้นและอ่านเมื่อ 2026-10-28 (ตรวจซ้ำชื่อวิธีและตัวเลขกับต้นฉบับ และค้นเพิ่มเมื่อ 2026-10-30 ถึง 31) จาก PubMed, PubMed Central, Google Scholar, Crossref, IEEE Xplore, ScienceDirect, SpringerLink, arXiv, ThaiJO และตำรา *Forecasting: Principles and Practice* (ฉบับที่ 3)
 
 **ขอบเขตของเอกสารนี้:** เฉพาะส่วน AI สองหน้าที่ คือ (1) พยากรณ์ปริมาณยาที่จะใช้และเตือนก่อนยาใกล้หมด (2) แจ้งเตือนรายการผิดปกติ ส่วนทะเบียนยาดิจิทัล การกระทบยอด และแดชบอร์ด อยู่ใน [narcotic-tracking.md](narcotic-tracking.md)
 
@@ -8,7 +8,9 @@
 
 เอกสารมี 2 ส่วน
 - **ส่วนที่ 1** รายละเอียดเชิงวิศวกรรม: นิยามปัญหา ข้อมูล วิธีทั้งหมดที่พบ การเลือกวิธี สูตร ขั้นตอน การประเมิน ผลลัพธ์ และข้อจำกัด
-- **ส่วนที่ 2** ฉบับสั้นสำหรับอธิบายภาพรวม
+- **ส่วนที่ 2** ภาพรวมและขอบเขตของโครงงาน (ปรับล่าสุดตามขอบเขตใหม่: โปรแกรมอัลกอริทึม ข้อมูลจำลอง ไม่ทำเว็บแอป ขอบเขตที่ตัดสินแล้วอยู่ในส่วนนี้)
+
+**หมายเหตุ:** ส่วนที่ 1 เขียนก่อนตัดสินขอบเขตล่าสุด จึงยังมีวิธีและข้อเสนอโมเดลที่กว้างกว่าที่จะทำจริง (เช่น LightGBM เป็นโมเดลหลัก) ให้ยึดส่วนที่ 2 เป็นขอบเขตที่เลือก
 
 **ป้ายระดับการอ่าน:** **เต็ม** = อ่านเนื้อหาส่วนวิธีและผลครบ · **บทคัดย่อ** = อ่านเฉพาะบทคัดย่อ (ตัวเลขที่อ้างมาจากบทคัดย่อ) · **ข้อความย่อ** = เห็นเพียงข้อความสั้นในผลค้นหา ทุกรายการตรวจชื่อและ DOI กับ Crossref หรือหน้าผู้จัดพิมพ์แล้ว ตัวเลขทุกตัวเป็นผลในบริบทของงานนั้น ไม่ใช่ผลที่โครงงานนี้จะได้
 
@@ -58,7 +60,7 @@
 | ประเภทรายการ | จ่าย / คืน / ทำลาย / รับเข้า | ยอดคงคลัง, ความล่าช้าในการคืน | ยังไม่ทราบว่ามีในระบบ |
 | ยอดคงคลังหรือการรับเข้า | รับเข้า 50 หลอด | คำนวณ on-hand สำหรับเตือนยาหมด | ยังไม่ทราบ |
 
-**ปริมาณข้อมูลขั้นต่ำที่เสนอ:** อย่างน้อยประมาณ 1-2 ปีรายสัปดาห์ (52-104 จุดต่อยา) อ้างอิงจากช่วงที่งานศึกษาใช้ ตั้งแต่ 24 เดือน (Al Mutair และคณะ, 2025) ถึง 4 ปี (Liu และคณะ, 2026) งานไทยที่ใช้น้อยที่สุดคือ 26 สัปดาห์ (Jaikla และคณะ, 2026) ซึ่งผู้วิจัยยอมรับว่าไม่พอจับฤดูกาล
+**ปริมาณข้อมูลขั้นต่ำที่เสนอ:** อย่างน้อยประมาณ 1-2 ปีรายสัปดาห์ (52-104 จุดต่อยา) อ้างอิงจากช่วงที่งานศึกษาใช้ ตั้งแต่ 24 เดือน (Al Mutair และคณะ, 2025) ถึง 4 ปี (Liu และคณะ, 2026) งานไทยที่ใช้น้อยที่สุดคือ 26 สัปดาห์ (Jaikla และคณะ, 2027) ซึ่งผู้วิจัยยอมรับว่าไม่พอจับฤดูกาล
 
 #### 1.3.2 ข้อมูลที่งานวิจัยคล้ายกันใช้
 
@@ -67,7 +69,7 @@
 | Liu และคณะ (2026) จีน | ธุรกรรมการใช้ยาของห้องยาโรงพยาบาลตติยภูมิ รวมเป็นยาต่อสัปดาห์ หน่วยคือบรรจุภัณฑ์เล็กสุด (กล่อง) ตัดค่าติดลบ (การคืนยา 0.13%) | รายสัปดาห์ ม.ค. 2021-ธ.ค. 2024 ฝึก 2021-2023 ทดสอบ 2024 | 1,334 รายการยา (SKU), 191,879 จุดข้อมูลชุดฝึก, 68,920 ชุดทดสอบ | เต็ม |
 | Al Mutair และคณะ (2025) ซาอุดีอาระเบีย | ข้อมูลตู้จ่ายยาอัตโนมัติ (ADC) หอผู้ป่วยวิกฤต ไม่มีข้อมูลผู้ป่วย 3 อนุกรม: จำนวนยาที่จ่าย, จำนวน override (เปิดตู้โดยไม่ผ่านการตรวจของเภสัชกร), ความผิดพลาดการเชื่อมระบบ | รายเดือน ม.ค. 2023-ธ.ค. 2024 | 24 จุดต่ออนุกรม | เต็ม |
 | Biadigilign และคณะ (2026) เอธิโอเปีย | รายงานการใช้ยาของสถานพยาบาลรัฐ 47 แห่ง จากคลังยาเขต แปลงเป็น DDD ข้อมูลแบบตาราง (สถานพยาบาล × ยา × ปี) | รายปี 2018-2022 | ยา 10 รายการ | เต็ม (ส่วนวิธี) |
-| Jaikla และคณะ (2026) ไทย | ข้อมูลการเบิกยาฉีดจากระบบสารสนเทศของโรงพยาบาลมหาวิทยาลัย (ระบบ SMI) บันทึกใน Excel | รายสัปดาห์ ม.ค.-มิ.ย. 2024 (26 สัปดาห์) ทดลองใช้ ก.ค.-ส.ค. 2024 | ยาฉีด 197 รายการ | เต็ม |
+| Jaikla และคณะ (2027) ไทย | ข้อมูลการเบิกยาฉีดจากระบบสารสนเทศของโรงพยาบาลมหาวิทยาลัย (ระบบ SMI) บันทึกใน Excel | รายสัปดาห์ ม.ค.-มิ.ย. 2024 (26 สัปดาห์) ทดลองใช้ ก.ค.-ส.ค. 2024 | ยาฉีด 197 รายการ | เต็ม |
 | Kalaya และคณะ (2019) ไทย | ยาที่จำเป็นต่อชีวิต (vital) 2 ชนิดที่ความต้องการแบบเป็นก้อน (lumpy) ของโรงพยาบาลชุมชน จ.แม่ฮ่องสอน | ม.ค. 2015-ธ.ค. 2017 | ยา 2 รายการ | บทคัดย่อ |
 | Almaktoom และ Yusuf (2025) ซาอุดีอาระเบีย | ปริมาณใช้ย้อนหลังของยาควบคุม 5 ชนิด: codeine, tramadol, morphine, clonazepam, lorazepam | 2015-2020 | ยา 5 รายการ | บทคัดย่อ |
 | Knight และคณะ (2022) สหรัฐฯ | ไฟล์ข้อความ (flat files) จาก 5 ระบบ: เวชระเบียน (บันทึกการให้ยา), ADC (จ่ายและทิ้งยา), คลังภายใน, ผู้ค้าส่ง, เวลาเข้า-ออกงาน รวมเป็นฐานข้อมูลเชิงสัมพันธ์เดียว | ย้อนหลัง 8-24 เดือน | 27.9 ล้านรายการ 10 โรงพยาบาล | เต็ม |
@@ -80,11 +82,11 @@
 
 ยาที่ใช้ไม่บ่อยมีหลายสัปดาห์ที่ใช้เป็นศูนย์ เรียกว่า **ความต้องการแบบไม่ต่อเนื่อง (intermittent demand)** วิธีพยากรณ์ทั่วไปอย่าง Simple Exponential Smoothing ทำงานไม่ดีกับข้อมูลแบบนี้ (Prestwich และคณะ, 2021) จึงต้องจัดประเภทก่อน
 
-**กรอบ ADI-CV² (Syntetos และ Boylan, 2005)** ใช้ในงานไทยของ Jaikla และคณะ (2026) และงานจีนของ Liu และคณะ (2026)
+**กรอบ ADI-CV² (Syntetos และ Boylan, 2005)** ใช้ในงานไทยของ Jaikla และคณะ (2027) และงานจีนของ Liu และคณะ (2026)
 
 $$\text{ADI} = \frac{N}{\sum_{i=1}^{N} \mathbf{1}(A_i > 0)} \qquad \text{CV}^2 = \left(\frac{\sigma}{\mu}\right)^2$$
 
-โดย $N$ คือจำนวนช่วงเวลาทั้งหมด $\mathbf{1}(A_i>0)$ เท่ากับ 1 เมื่อช่วง $i$ มีความต้องการ $\sigma$ และ $\mu$ คือส่วนเบี่ยงเบนมาตรฐานและค่าเฉลี่ยของปริมาณความต้องการ เกณฑ์แบ่งที่ Jaikla และคณะ (2026) ใช้ (อ้างถึง Syntetos และ Boylan, 2005) คือ ADI 1.32 และ CV² 0.49
+โดย $N$ คือจำนวนช่วงเวลาทั้งหมด $\mathbf{1}(A_i>0)$ เท่ากับ 1 เมื่อช่วง $i$ มีความต้องการ $\sigma$ และ $\mu$ คือส่วนเบี่ยงเบนมาตรฐานและค่าเฉลี่ยของปริมาณความต้องการ เกณฑ์แบ่งที่ Jaikla และคณะ (2027) ใช้ (อ้างถึง Syntetos และ Boylan, 2005) คือ ADI 1.32 และ CV² 0.49
 
 | | CV² < 0.49 (ปริมาณคงที่) | CV² ≥ 0.49 (ปริมาณแปรปรวน) |
 |---|---|---|
@@ -180,7 +182,7 @@ $$\text{ADI} = \frac{N}{\sum_{i=1}^{N} \mathbf{1}(A_i > 0)} \qquad \text{CV}^2 =
 
 #### 1.6.2 งาน A: เลือกวิธีพยากรณ์
 
-1. **จัดประเภทก่อน แล้วเลือกวิธีต่อกลุ่ม** ตามแนว Jaikla (2026) และ Liu (2026) เพราะหลักฐานชี้ว่าไม่มีวิธีเดียวที่ดีทุกกลุ่ม (Almaktoom และ Yusuf, 2025; Liu และคณะ, 2026)
+1. **จัดประเภทก่อน แล้วเลือกวิธีต่อกลุ่ม** ตามแนว Jaikla (2027) และ Liu (2026) เพราะหลักฐานชี้ว่าไม่มีวิธีเดียวที่ดีทุกกลุ่ม (Almaktoom และ Yusuf, 2025; Liu และคณะ, 2026)
 2. **ชุดเส้นฐานที่ต้องมีเสมอ:** naïve, SMA, SES และ **Croston, SBA, TSB** สำหรับกลุ่ม intermittent/lumpy (TSB มีข้อดีที่ค่าพยากรณ์ลดลงสู่ศูนย์ได้เมื่อยาเลิกใช้ ซึ่ง Croston ทำไม่ได้)
 3. **โมเดลหลักแบบการเรียนรู้ของเครื่อง:** LightGBM ฟังก์ชันสูญเสีย Tweedie แบบ **global model** (ฝึกโมเดลเดียวด้วยข้อมูลของยาหลายชนิดรวมกัน) ใช้คุณลักษณะตามแนว Liu: ค่าล่าช้า (lag) ค่าเฉลี่ยเคลื่อนที่ จำนวนสัปดาห์นับจากการใช้ครั้งล่าสุด สัดส่วนสัปดาห์ที่มีการใช้ และตัวแปรเสริมที่หาได้ เช่น จำนวนผู้ป่วยที่ใช้ยาในสัปดาห์ก่อน
    - เหตุผล: Tweedie รองรับข้อมูลที่มีศูนย์มากและเบ้ขวา ดีที่สุดโดยรวมใน Liu และ LightGBM เป็นวิธีหลักของการแข่งขัน M5 ที่มีข้อมูลแบบ intermittent (Makridakis และคณะ, 2022) ภาระคำนวณต่ำ Liu รายงานการทำนายใช้เวลาราว 0.06 วินาทีด้วยต้นไม้ 200 ต้น
@@ -202,7 +204,7 @@ $$\text{ADI} = \frac{N}{\sum_{i=1}^{N} \mathbf{1}(A_i > 0)} \qquad \text{CV}^2 =
 
 #### 1.6.4 สูตรที่ใช้
 
-**(1) Simple Exponential Smoothing** (Prestwich และคณะ, 2021; Jaikla และคณะ, 2026)
+**(1) Simple Exponential Smoothing** (Prestwich และคณะ, 2021; Jaikla และคณะ, 2027)
 
 $$\hat{y}_t = \alpha y_t + (1-\alpha)\hat{y}_{t-1}, \quad 0<\alpha<1$$
 
@@ -241,7 +243,7 @@ $$q_j = \frac{e_j}{\frac{1}{T-1}\sum_{t=2}^{T}|y_t - y_{t-1}|} \qquad \text{MASE
 
 $$\hat{y}_{T+h\mid T} \pm c\,\hat{\sigma}_h \qquad \hat{\sigma} = \sqrt{\frac{1}{T-K-M}\sum_{t=1}^{T} e_t^2}$$
 
-**(8) Safety Stock และจุดสั่งซื้อ** (Jaikla และคณะ, 2026 แบบทบทวนเป็นรอบ periodic review)
+**(8) Safety Stock และจุดสั่งซื้อ** (Jaikla และคณะ, 2027 แบบทบทวนเป็นรอบ periodic review)
 
 $$SS = Z \times \sigma_d \sqrt{LT} \qquad ROP = \mu_D \times LT + SS$$
 
@@ -330,7 +332,7 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 | Liu, Y., Zhou, M., Yu, J., An, Y., Nie, G., Ji, Z., & Wang, L. (2026). Optimising hospital pharmacy inventory for high-value, intermittent-demand drugs using a machine-learning approach with LightGBM-Tweedie regression: a single-centre, retrospective study. *BMJ Open, 16*(10), e119366. | พยากรณ์ | PMC13684225, doi:10.1136/bmjopen-2026-119366 | เต็ม |
 | Al Mutair, A., และคณะ (2025). Conventional and hybrid time series models for forecasting medication dispensing and errors integration in automated dispensing cabinets. *Scientific Reports, 15*, 35521. | พยากรณ์, ตัวชี้วัดความเสี่ยง | nature.com, doi:10.1038/s41598-025-19432-6 | เต็ม |
 | Biadigilign, T. M., และคณะ (2026). The prediction of essential medicine demand using machine learning and traditional methods on EPSS Gondar hub 2018–2022 data. *Exploratory Research in Clinical and Social Pharmacy.* | พยากรณ์, ข้อห้ามแบ่งแบบสุ่ม | ScienceDirect (S2667276626000995) | เต็ม (ส่วนวิธี) |
-| Jaikla, J., Apijai, A., Injai, W., Pinmanee, N., Detchit, P., Kitikannakorn, N., & Jintana, J. (2026). The application of drug demand pattern analysis for inventory forecasting from the central pharmacy to the in-patient pharmacy: A case study of a university hospital. *Thai Bulletin of Pharmaceutical Sciences, 22*(1), 37-50. | ADI-CV², SES, Croston, SS/ROP | ThaiJO, doi:10.69598/tbps.22.1.37-50 | เต็ม |
+| Jaikla, J., Apijai, A., Injai, W., Pinmanee, N., Detchit, P., Kitikannakorn, N., & Jintana, J. (2027). The application of drug demand pattern analysis for inventory forecasting from the central pharmacy to the in-patient pharmacy: A case study of a university hospital. *Thai Bulletin of Pharmaceutical Sciences, 22*(1), 37-50 (เผยแพร่ออนไลน์ 2026-08-17 ในฉบับปี 2027). | ADI-CV², SES, Croston, SS/ROP | ThaiJO, doi:10.69598/tbps.22.1.37-50 | เต็ม |
 | Kalaya, P., Termsuksawad, P., & Wasusri, T. (2019). Forecasting lumpy demand for planning inventory: The case of community hospitals in Thailand. *2019 IEEE IEEM*, 686-690. | Croston vs TSB ในไทย | IEEE Xplore, doi:10.1109/IEEM44572.2019.8978541 | บทคัดย่อ |
 | Almaktoom, A. T., & Yusuf, N. (2025). Optimizing forecasting techniques for cost-effective procurement of controlled medications in Saudi Arabia's healthcare system. *International Journal of Pharmaceutical and Healthcare Marketing.* | พยากรณ์ยาควบคุม | Crossref, doi:10.1108/ijphm-12-2024-0143 | บทคัดย่อ (อ่านในรอบก่อน) |
 | Chen, J., Yu, X., Li, T., Shen, S., Guo, R., He, J., Wang, Z., Chen, J., & Zeng, W. (2026). Comparative performance of multiple predictive models constructed for budesonide nebulized formulation requirements. *Frontiers in Pharmacology, 17*, 1937185. | ลูกผสม | PubMed PMID 42871385, doi:10.3389/fphar.2026.1937185 | บทคัดย่อ |
@@ -354,6 +356,13 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 | Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation forest. *2008 Eighth IEEE International Conference on Data Mining*, 413-422. | Isolation Forest | IEEE Xplore, doi:10.1109/ICDM.2008.17 | บทคัดย่อ |
 | Rosman, K., & Neill, D. B. (2023). Detecting anomalous networks of opioid prescribers and dispensers in prescription drug data. *Proceedings of the AAAI Conference on Artificial Intelligence, 37*(12), 14470-14477. | ตรวจจับแบบกราฟ | AAAI, doi:10.1609/aaai.v37i12.26692 | บทคัดย่อ |
 | Wu, R., & Keogh, E. J. (2021). Current time series anomaly detection benchmarks are flawed and are creating the illusion of progress. *IEEE Transactions on Knowledge and Data Engineering.* | ข้อควรระวังการประเมิน | Crossref, doi:10.1109/TKDE.2021.3112126 (ฉบับย่อ ICDE 2022) | บทคัดย่อ |
+| Barrow, D., Kourentzes, N., Utley, M., & Kirkland, H. (2026). Drug demand forecasting for hospital pharmacies using temporal hierarchies. *Journal of the Operational Research Society.* | พยากรณ์ (ETS, TSB, THieF), ควอนไทล์ช่วงเวลารอ | tandfonline.com, doi:10.1080/01605682.2026.2620515 | เต็ม |
+| Ong, T.-C., & Hatah, E. (2027). Forecasting approaches to pharmaceutical supply management across healthcare settings: A scoping review. *Health Policy and Technology.* | ทบทวนงานพยากรณ์ยา 24 งาน | ScienceDirect (S2211883726001711), doi:10.1016/j.hlpt.2026.101323 | เต็ม (ตารางสรุปงานที่รวบรวม ไม่ได้อ่านตัวงานเหล่านั้น) |
+| Xiaoyang, C. (2025). Explainable dual LSTM-autoencoders with exogenous features for anomaly detection and supply chain forecasting. *Scientific Reports, 15*, 42371. (รูปชื่อผู้แต่งตามข้อมูลของผู้จัดพิมพ์) | พยากรณ์และตรวจผิดปกติในโมเดลเดียว, การใส่ความผิดปกติจำลอง | nature.com, doi:10.1038/s41598-025-26449-4 | เต็ม (บทความรายงานจำนวนพารามิเตอร์ไม่ตรงกัน 1.9 ล้านและ 0.43 ล้าน จึงอ้างเฉพาะแนวคิดการประเมิน) |
+| Okano, E. Y., Aloise, D., & Nascimento, M. C. V. (2026). An analytics framework for graph-based anomaly detection in healthcare time series. *Healthcare Analytics.* | ตรวจผิดปกติแบบกราฟกับข้อมูลคลังโรงพยาบาล | ScienceDirect (S2772442526000018), doi:10.1016/j.health.2026.100447 | บทนำ ส่วนที่ 2-4 (ไม่ได้อ่านส่วนผลการทดลอง) |
+| Yu, Y., Wilson, M., King, C. E., & Hill, R. (2021). Up-scheduling and codeine supply in Australia: analysing the intervention and outliers. *Addiction, 116*(12), 3463-3472. | ตรวจจุดเปลี่ยนในอนุกรมเวลาของยาโอปิออยด์ | Wiley, doi:10.1111/add.15566 | บทคัดย่อ |
+| Akbar, M., Guterres, C., & de Araújo, A. (2025). A backpropagation-based artificial neural network model for predicting pharmaceutical demand. *Jurnal Riset Ilmu Teknik, 3*(1). | โครงข่ายประสาทเทียมแบบ backpropagation พยากรณ์ความต้องการยา | jurnaljepip.com, doi:10.59976/jurit.v3i1.155 | บทคัดย่อ (ไม่ระบุการเทียบกับวิธีง่าย) |
+| Molina, A., Ponte, B., Parreño, J., De la Fuente, D., & Costas, J. (2016). Forecasting erratic demand of medicines in a public hospital: A comparison of artificial neural networks and ARIMA models. *Proceedings on the International Conference on Artificial Intelligence (ICAI)*, 401-406. | โครงข่ายประสาทเทียมเทียบ ARIMA กับยาที่ใช้ผันผวน | ProQuest (หน้าตัวอย่าง) | ชื่อเรื่องเท่านั้น |
 
 ---
 
@@ -379,12 +388,14 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 - โรงพยาบาลชุมชนใช้ยาเสพติดให้โทษประเภท 2 (เช่น morphine) น้อยและไม่สม่ำเสมอ หลายสัปดาห์ไม่มีการใช้เลย การกะปริมาณสั่งซื้อจากประสบการณ์จึงพลาดง่าย
 - เคยเกิดยาหมดและยาหาย โดยรู้เมื่อยาหมดหรือเมื่อตรวจนับ ไม่มีสัญญาณเตือนล่วงหน้า
 - ไม่มีป้ายระบุว่าเหตุการณ์ใดผิดปกติ จึงฝึกโมเดลจำแนกแบบมีผู้สอนไม่ได้
+- ข้อมูลการใช้ยากับผู้ป่วยจริงมีขั้นตอนด้านจริยธรรมที่ซับซ้อน จึงพัฒนาและทดสอบบนข้อมูลผู้ป่วยจริงตั้งแต่ต้นไม่ได้
 
 **เป้าหมาย**
-1. สร้างและเทียบโมเดลพยากรณ์ปริมาณการใช้รายสัปดาห์ต่อยา พร้อมช่วงที่คาดว่าปกติ
-2. ใช้ผลพยากรณ์คำนวณจุดสั่งซื้อ เพื่อเตือนก่อนยาใกล้หมด
-3. ใช้ช่วงที่คาดตรวจหาสัปดาห์ที่ใช้เกินคาด เพื่อส่งให้เภสัชกรตรวจ
-4. วัดผลด้วยการแบ่งข้อมูลตามเวลาและความผิดปกติจำลอง แล้วรายงานตามจริงแม้วิธีง่ายจะชนะ
+1. พัฒนาโปรแกรมอัลกอริทึมที่รับไฟล์ข้อมูลการใช้ยารายสัปดาห์ และให้ผลเป็นไฟล์ CSV ที่นำไปใช้ต่อได้ ไม่ทำเว็บแอปพลิเคชัน
+2. ขั้นที่ 1: พยากรณ์ปริมาณการใช้รายสัปดาห์ต่อยา พร้อมขอบบนของช่วงปกติ และนำผลไปคำนวณจุดสั่งซื้อเพื่อเตือนก่อนยาใกล้หมด
+3. ขั้นที่ 2: ตรวจสัปดาห์ที่ใช้เกินช่วงที่คาด เพื่อส่งให้เภสัชกรตรวจ
+4. เทียบวิธีที่เลือกกับตัวเทียบ 3 วิธีในแต่ละขั้น แล้วรายงานตามจริงแม้วิธีง่ายจะชนะ
+5. ทดสอบด้วยข้อมูลจำลองที่สร้างตามคอลัมน์ที่ตกลงกับแพทย์ที่ปรึกษาร่วม แล้วส่งโปรแกรมให้แพทย์รันกับข้อมูลจริงเอง รอผลตอบกลับเพื่อพัฒนาต่อ
 
 ### 3. งานวิจัยที่เกี่ยวข้อง
 
@@ -393,23 +404,27 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 | งานวิจัย | ปัญหาที่คล้ายกับเรา | วิธีและผลโดยย่อ | อ่าน |
 |---|---|---|---|
 | [Liu และคณะ (2026) Optimising hospital pharmacy inventory for high-value, intermittent-demand drugs using a machine-learning approach with LightGBM-Tweedie regression](https://doi.org/10.1136/bmjopen-2026-119366) | พยากรณ์ยาราคาสูงที่ใช้ไม่สม่ำเสมอ รายสัปดาห์ ในห้องยาโรงพยาบาล | ยา 1,334 รายการ 4 ปี LightGBM-Tweedie ได้ wMAPE 21.49% ชนะ naïve (24.41%) เพียงเล็กน้อย RF 23.10%, LSTM 44.05%, ARIMA 80.44% แต่ในกลุ่ม intermittent (25 รายการ) naïve ชนะ LightGBM | เต็ม |
-| [Jaikla และคณะ (2026) The application of drug demand pattern analysis for inventory forecasting from the central pharmacy to the in-patient pharmacy](https://doi.org/10.69598/tbps.22.1.37-50) | โรงพยาบาลไทย จัดประเภทยาก่อนพยากรณ์ แล้วคำนวณจุดสั่งซื้อ | ยาฉีด 197 รายการ 26 สัปดาห์ จัดประเภทด้วย ADI-CV² ใช้ SES กับยาที่ใช้สม่ำเสมอ (α มัธยฐาน 0.2) Croston กับยาที่ใช้ไม่บ่อย AMAPE มัธยฐาน 44.1-50.2% คำนวณ SS, ROP, Qt ที่ระดับบริการ 90% | เต็ม |
-| [Barrow และคณะ (2026) Drug demand forecasting for hospital pharmacies using temporal hierarchies](https://doi.org/10.1080/01605682.2026.2620515) | ห้องยาโรงพยาบาลจริง ยาใช้ไม่บ่อย เวลารอยาไม่แน่นอน | ห้องยาที่มียามากกว่า 1,100 รายการ อนุกรมรายวันมีศูนย์เฉลี่ย 52.71% เทียบ Naive, Mean, ETS, ARIMA, TSB และ THieF โดยเฉลี่ย ETS ดีกว่า TSB, THieF ดีสม่ำเสมอเมื่อพยากรณ์ไกล หาควอนไทล์จากค่าคลาดเคลื่อนสะสมช่วงเวลารอ | เต็ม |
+| [Jaikla และคณะ (2027) The application of drug demand pattern analysis for inventory forecasting from the central pharmacy to the in-patient pharmacy](https://doi.org/10.69598/tbps.22.1.37-50) | โรงพยาบาลไทย จัดประเภทยาก่อนพยากรณ์ แล้วคำนวณจุดสั่งซื้อ | ยาฉีด 197 รายการ (ไม่แช่เย็น) 26 สัปดาห์ จัดประเภทด้วย ADI-CV² ใช้ SES กับกลุ่ม Smooth และ Erratic (α มัธยฐาน 0.2 และ 0.1) ใช้ Croston กับกลุ่ม Intermittent และ Lumpy (α มัธยฐาน 0.9 และ 0.6) AMAPE มัธยฐาน 44.1% (Smooth) 50.2% (Erratic) 50.0% (Intermittent และ Lumpy รวมกัน) คำนวณ SS, ROP, Qt ที่ระดับบริการ 90% และกำหนดสต็อกขั้นต่ำสำหรับยา Vital | เต็ม |
+| [Barrow และคณะ (2026) Drug demand forecasting for hospital pharmacies using temporal hierarchies](https://doi.org/10.1080/01605682.2026.2620515) | ห้องยาโรงพยาบาลจริง ยาใช้ไม่บ่อย เวลารอยาไม่แน่นอน | ห้องยาในสหราชอาณาจักรที่มียามากกว่า 1,100 รายการ เลือกศึกษา 34 อนุกรมระดับยา (และ 120 อนุกรมระดับยาต่อห้องจ่าย) ข้อมูลรายวัน เม.ย. 2018 ถึง มี.ค. 2022 ศูนย์เฉลี่ย 52.71% เทียบ Naive, Mean, ETS, ARIMA (เฉพาะรายสัปดาห์), TSB และ THieF ในข้อมูลรายวัน ETS ดีกว่า TSB โดยเฉลี่ย THieF ดีสม่ำเสมอเมื่อพยากรณ์ไกล เลือก TSB แทน Croston เพราะปรับค่าทุกช่วงเวลา และหาควอนไทล์จากค่าคลาดเคลื่อนสะสมช่วงเวลารอแบบไม่สมมติการแจกแจง | เต็ม |
 | [Ong และ Hatah (2027) Forecasting approaches to pharmaceutical supply management across healthcare settings: A scoping review](https://doi.org/10.1016/j.hlpt.2026.101323) | ทบทวนการพยากรณ์ยาในสถานพยาบาลทั้งหมด | 24 งาน 13 ประเทศ แบ่ง 4 แนว: กฎ (4), สถิติ (8), ML/AI (7), ลูกผสม (5) สรุปว่ายังบอกไม่ได้ว่าแนวใดดีกว่า และข้อมูลที่ใช้ไม่บ่อยยังเป็นความท้าทาย | เต็ม |
-| [Almaktoom และ Yusuf (2025) Optimizing forecasting techniques for cost-effective procurement of controlled medications in Saudi Arabia's healthcare system](https://doi.org/10.1108/ijphm-12-2024-0143) | พยากรณ์ยาควบคุมโดยตรง | เทียบวิธีพยากรณ์แบบดั้งเดิม พบว่าไม่มีวิธีเดียวที่ดีทุกยา exponential smoothing แข่งได้กับ morphine | บทคัดย่อ |
-| [Al Mutair และคณะ (2025) Conventional and hybrid time series models for forecasting medication dispensing and errors integration in automated dispensing cabinets](https://doi.org/10.1038/s41598-025-19432-6) | พยากรณ์ตัวชี้วัดความเสี่ยงจากตู้จ่ายยา | ข้อมูลรายเดือน 24 จุด ลูกผสม NPAR-ANN ดีที่สุด แต่ข้อมูลน้อยมากจึงควรอ้างอย่างระวัง และไม่ได้ตั้งเกณฑ์เตือน | เต็ม |
+| [Almaktoom และ Yusuf (2025) Optimizing forecasting techniques for cost-effective procurement of controlled medications in Saudi Arabia's healthcare system](https://doi.org/10.1108/ijphm-12-2024-0143) | พยากรณ์ยาควบคุมโดยตรง | ข้อมูลการใช้ปี 2015-2020 ของยาควบคุม 5 ชนิด (Codeine, Tramadol, Morphine, Clonazepam, Lorazepam) เทียบ Simple Moving Average, Exponential Smoothing, Double Exponential Smoothing และ Linear Regression ไม่มีวิธีเดียวที่ดีที่สุดทุกยา: Exponential Smoothing ลดต้นทุนได้ดีสุดกับ Codeine และ Lorazepam, Linear Regression ดีสุดกับ Tramadol และ Clonazepam, Morphine ใช้ Exponential Smoothing เพื่อความแม่นและ Double Exponential Smoothing เพื่อคุมต้นทุน | บทคัดย่อ |
+| [Al Mutair และคณะ (2025) Conventional and hybrid time series models for forecasting medication dispensing and errors integration in automated dispensing cabinets](https://doi.org/10.1038/s41598-025-19432-6) | พยากรณ์ตัวชี้วัดความเสี่ยงจากตู้จ่ายยา | ข้อมูลรายเดือน 24 จุด (ม.ค. 2023 ถึง ธ.ค. 2024) จากหอผู้ป่วยวิกฤตของโรงพยาบาลเดียว พยากรณ์จำนวนยาที่จ่าย จำนวน override และความผิดพลาดการเชื่อมระบบ เทียบโมเดลเชิงเส้น (AR, ETS, ARIMA, Theta) กับ NPAR, ANN และลูกผสม (ARIMA-ANN, EMS-ANN, NPAR-ANN) ANN มี 1 ชั้นซ่อน 5 นิวรอน ฝึกด้วย backpropagation ลูกผสม NPAR-ANN ดีที่สุด แต่ข้อมูลน้อยมากจึงควรอ้างอย่างระวัง และไม่ได้ตั้งเกณฑ์เตือน | เต็ม |
+| [Akbar และคณะ (2025) A backpropagation-based artificial neural network model for predicting pharmaceutical demand](https://doi.org/10.59976/jurit.v3i1.155) | โครงข่ายประสาทเทียมแบบ backpropagation พยากรณ์ความต้องการยา | ข้อมูลการใช้ยา 5 ปีและความชุกของ 10 โรคที่พบบ่อย โครงข่าย multilayer perceptron โครงสร้าง 25-70-25-1 รายงานความแม่น 94.2% และ MAPE 5.793% บทคัดย่อไม่ระบุการเทียบกับวิธีง่าย จึงบอกไม่ได้ว่าชนะเส้นฐานหรือไม่ | บทคัดย่อ |
+| Molina และคณะ (2016) Forecasting erratic demand of medicines in a public hospital: A comparison of artificial neural networks and ARIMA models (ICAI, หน้า 401-406) | โครงข่ายประสาทเทียมเทียบ ARIMA กับยาที่ใช้ผันผวนในโรงพยาบาลรัฐ | เห็นเฉพาะชื่อเรื่องและหน้าตัวอย่างใน ProQuest ยังไม่ได้อ่านเนื้อหา จึงไม่ระบุผล | ชื่อเรื่องเท่านั้น |
 | [Yu และคณะ (2021) Up-scheduling and codeine supply in Australia: analysing the intervention and outliers](https://doi.org/10.1111/add.15566) | ยาโอปิออยด์ (codeine) ตรวจหาความเปลี่ยนแปลงผิดปกติในอนุกรมเวลา | ข้อมูลรายเดือน 2014-2018 ใช้ time-series regression ร่วมกับการตรวจ outlier อัตโนมัติ พบการเปลี่ยนระดับและการเปลี่ยนชั่วคราวหลายครั้ง สอดคล้องกับเหตุการณ์ด้านกฎหมาย | บทคัดย่อ |
-| [Hundman และคณะ (2018) Detecting spacecraft anomalies using LSTMs and nonparametric dynamic thresholding](https://arxiv.org/abs/1802.04431) | ตรวจผิดปกติจากค่าคลาดเคลื่อนของการพยากรณ์ ไม่มีป้าย | ข้อมูลยานอวกาศ ตั้งเกณฑ์ μ + zσ ของค่าคลาดเคลื่อน (z = 2-10) แบบไม่สมมติการแจกแจง ร่วมกับการตัดการเตือน ได้ Precision 87.5% Recall 80.0% ถ้าไม่ตัด Precision เหลือ 48.9% และ z < 2 เตือนผิดมาก | เต็ม |
-| [Xiaoyang (2025) Explainable dual LSTM-autoencoders with exogenous features for anomaly detection and supply chain forecasting](https://doi.org/10.1038/s41598-025-26449-4) | พยากรณ์และตรวจผิดปกติในระบบเดียว | ข้อมูลค้าปลีก M5 เตือนเมื่อค่าคลาดเคลื่อนเกินควอนไทล์ของช่วงปรับเทียบ ประเมินด้วยการใส่ความผิดปกติจำลอง ±30-50% ใน 10-15% ของช่วงเวลา ได้ F1 0.78 ถ้าใช้เกณฑ์คงที่แทนลดเหลือ 0.64 โมเดลมีพารามิเตอร์ราว 1.9 ล้าน | เต็ม |
+| [Hundman และคณะ (2018) Detecting spacecraft anomalies using LSTMs and nonparametric dynamic thresholding](https://arxiv.org/abs/1802.04431) | ตรวจผิดปกติจากค่าคลาดเคลื่อนของการพยากรณ์ ไม่มีป้าย | ข้อมูลยานอวกาศ (MSL และ SMAP) ปรับเรียบค่าคลาดเคลื่อนด้วย EWMA แล้วเลือกเกณฑ์ μ + zσ (z = 2.5-10 ในการทดลอง) แบบไม่สมมติการแจกแจง ร่วมกับการตัดการเตือน (pruning) ได้ Precision 87.5% Recall 80.0% ถ้าไม่ตัด Precision เหลือ 48.9% แบบ Gaussian tail ได้ Recall 66.7% ที่ Precision 87.5% เท่ากัน ผู้เขียนพบว่า z < 2 เตือนผิดมาก | เต็ม |
+| [Xiaoyang (2025) Explainable dual LSTM-autoencoders with exogenous features for anomaly detection and supply chain forecasting](https://doi.org/10.1038/s41598-025-26449-4) | พยากรณ์และตรวจผิดปกติในระบบเดียว | ข้อมูลค้าปลีก M5 พยากรณ์ด้วย LSTM และตรวจผิดปกติด้วย LSTM-Autoencoder ใช้คะแนนจากค่าคลาดเคลื่อนการพยากรณ์ร่วมกับ reconstruction error ตั้งเกณฑ์ด้วย POT และปรับเทียบแบบ conformal ประเมินด้วยการใส่ความผิดปกติจำลอง ±30-50% ใน 10-15% ของช่วงเวลา ระบบเต็มได้ F1 0.78 เมื่อแทนการปรับเทียบแบบ conformal ด้วยเกณฑ์คงที่ได้ F1 0.64 โมเดลขนาดใหญ่ และบทความรายงานจำนวนพารามิเตอร์ไม่ตรงกัน (1.9 ล้านและ 0.43 ล้าน) จึงอ้างเฉพาะแนวคิดการประเมิน | เต็ม |
 | [Knight และคณะ (2022) Detecting drug diversion in health-system data using machine learning and advanced analytics](https://doi.org/10.1093/ajhp/zxac035) | ตรวจการนำยาควบคุมไปใช้ผิดในโรงพยาบาล | 27.9 ล้านรายการ 10 โรงพยาบาล ป้ายมาจากเกณฑ์เปอร์เซ็นไทล์ 98 ไม่ใช่เหตุจริง ตรวจพบกรณีจริง 22 กรณีเร็วกว่าวิธีเดิมเฉลี่ย 160 วัน ยังไม่ได้วัดการเตือนผิดกับกรณีจริง | เต็ม |
 | [Bertsimas และคณะ (2025) Early detection of opioid over-procurement: A semisupervised machine learning approach](https://doi.org/10.1287/msom.2020.0369) | ตรวจการสั่งซื้อโอปิออยด์ผิดปกติ | ข้อมูลระดับประเทศ แบบกึ่งมีผู้สอน AUC 0.87 ดีกว่ากฎเดิม ต้องมีป้ายบางส่วน | บทคัดย่อ |
 | [Okano และคณะ (2026) An analytics framework for graph-based anomaly detection in healthcare time series](https://doi.org/10.1016/j.health.2026.100447) | ตรวจการใช้ทรัพยากรโรงพยาบาลที่ผิดปกติ | แปลงอนุกรมของแต่ละรายการเป็นกราฟ แล้วเทียบเพื่อนบ้านของรายการกับปีอ้างอิง ใช้กับข้อมูลคลังโรงพยาบาลช่วง COVID-19 ต้องวิเคราะห์หลายรายการพร้อมกัน | บทนำและวิธี |
 
-**ข. ตำราและงานด้านวิธีที่อ้างในภาพ:** [FPP3 (Hyndman และ Athanasopoulos, 2021)](https://otexts.com/fpp3/) · [Syntetos และ Boylan (2005)](https://doi.org/10.1016/j.ijforecast.2004.10.001) · [Hyndman และ Koehler (2006)](https://doi.org/10.1016/j.ijforecast.2006.03.001) · [Teunter และคณะ (2011) วิธี TSB](https://doi.org/10.1016/j.ejor.2011.05.018) · [Liu, Ting และ Zhou (2008) Isolation Forest](https://doi.org/10.1109/ICDM.2008.17) · [Biadigilign และคณะ (2026)](https://www.sciencedirect.com/science/article/pii/S2667276626000995) · [Epstein และคณะ (2016)](https://doi.org/10.1213/ANE.0000000000001289) · [Rosman และ Neill (2023)](https://doi.org/10.1609/aaai.v37i12.26692)
+**ข. ตำราและงานด้านวิธีที่อ้างในภาพ:** [FPP3 (Hyndman และ Athanasopoulos, 2021)](https://otexts.com/fpp3/) (ช่วงพยากรณ์ ± 1.96σ ภายใต้การแจกแจงปกติ, MASE, quantile score, time series cross-validation) · [Syntetos และ Boylan (2005)](https://doi.org/10.1016/j.ijforecast.2004.10.001) (เกณฑ์ ADI-CV² อ้างผ่าน Jaikla ไม่ได้อ่านตัวบทความ) · [Hyndman และ Koehler (2006)](https://doi.org/10.1016/j.ijforecast.2006.03.001) (MASE อ้างผ่าน FPP3) · [Teunter และคณะ (2011)](https://doi.org/10.1016/j.ejor.2011.05.018) (TSB อ้างผ่าน Barrow) · [Liu, Ting และ Zhou (2008) Isolation Forest](https://doi.org/10.1109/ICDM.2008.17) (บทคัดย่อ) · [Biadigilign และคณะ (2026)](https://www.sciencedirect.com/science/article/pii/S2667276626000995) (อ่านส่วนวิธีรอบก่อน รอบนี้เปิดไม่ได้เพราะหน้าตรวจบอท) · [Epstein และคณะ (2016)](https://doi.org/10.1213/ANE.0000000000001289) (กระทบยอดบัญชียาจากตู้จ่ายยา ใช้ control chart ประเมินผลก่อนหลังปรับระบบ) · [Campbell และ Facchinetti (1998)](https://doi.org/10.1093/ajhp/55.9.946) (control chart ติดตามความผิดพลาดการจ่ายยา เห็นเฉพาะชื่อเรื่อง) · [Rosman และ Neill (2023)](https://doi.org/10.1609/aaai.v37i12.26692) (บทคัดย่อ)
 
-**ช่องว่าง:** ค้นเพิ่มใน PubMed, Google Scholar, ScienceDirect, Springer, arXiv และ Europe PMC (2026-10-30) ยังไม่พบงานที่พยากรณ์ยาเสพติดให้โทษในโรงพยาบาลขนาดเล็ก แล้วใช้ช่วงพยากรณ์นั้นเป็นเกณฑ์เตือนการใช้ผิดปกติในระบบเดียว งานที่ใกล้ที่สุดคือ Xiaoyang (2025) ซึ่งทำทั้งสองขั้นแต่ใช้ข้อมูลค้าปลีกและโมเดลขนาดใหญ่ ความใหม่ของโครงงานนี้จึงเป็น **การประยุกต์** กับบริบทนี้ ไม่ใช่วิธีใหม่
+**ช่องว่าง:** ค้นเพิ่มใน PubMed, Google Scholar, ScienceDirect, Springer, arXiv และ Europe PMC (2026-10-30) ยังไม่พบงานที่พยากรณ์ยาเสพติดให้โทษในโรงพยาบาลขนาดเล็ก แล้วใช้ช่วงพยากรณ์นั้นเป็นเกณฑ์เตือนการใช้ผิดปกติในระบบเดียว งานที่ใกล้ที่สุดคือ Xiaoyang (2025) ซึ่งทำทั้งสองขั้นแต่ใช้ข้อมูลค้าปลีกและโมเดลขนาดใหญ่ (หลังตรวจซ้ำ 2026-10-31 ยังไม่พบงานที่ใกล้กว่านี้) ความใหม่ของโครงงานนี้จึงเป็น **การประยุกต์** กับบริบทนี้ ไม่ใช่วิธีใหม่
 
 ### 4. ภาพรวมสิ่งที่จะทำ
+
+โครงงานนี้เป็น **โปรแกรมอัลกอริทึม** รับไฟล์ข้อมูลการใช้ยา และให้ผลเป็นไฟล์ CSV เพื่อให้นำไปใช้ต่อได้ง่าย ไม่ได้ทำเป็นเว็บแอปพลิเคชัน
 
 <div align="center">
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1010 352" style="max-width:1010px" font-family="Sarabun, 'Leelawadee UI', Tahoma, sans-serif" font-size="15" fill="currentColor">
@@ -417,8 +432,8 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 <text x="10.0" y="28.0" font-size="18" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ภาพรวมการทำงาน: ผลพยากรณ์ส่งต่อไปยังการเตือนยาใกล้หมดและการตรวจผิดปกติ</text>
 <rect x="10" y="110" width="150" height="96" rx="12" fill="#94a3b8" fill-opacity="0.14" stroke="#94a3b8" stroke-width="2"/>
 <text x="85.0" y="138.0" font-size="16" text-anchor="middle" fill="currentColor" font-weight="bold" opacity="1">ข้อมูลการจ่ายยา</text>
-<text x="85.0" y="162.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ไฟล์ CSV/Excel</text>
-<text x="85.0" y="181.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ลบข้อมูลระบุตัวตน</text>
+<text x="85.0" y="162.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ไฟล์ CSV (ข้อมูลจำลอง)</text>
+<text x="85.0" y="181.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ตามคอลัมน์ของโรงพยาบาล</text>
 <text x="85.0" y="223.0" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">แนว Liu 2026; Knight 2022</text>
 <rect x="205" y="110" width="160" height="96" rx="12" fill="#94a3b8" fill-opacity="0.14" stroke="#94a3b8" stroke-width="2"/>
 <text x="285.0" y="138.0" font-size="16" text-anchor="middle" fill="currentColor" font-weight="bold" opacity="1">เตรียมข้อมูล</text>
@@ -429,12 +444,12 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 <text x="505.0" y="138.0" font-size="16" text-anchor="middle" fill="#14b8a6" font-weight="bold" opacity="1">ขั้นที่ 1: พยากรณ์</text>
 <text x="505.0" y="162.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">Regression อนุกรมเวลา</text>
 <text x="505.0" y="181.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ค่าที่คาด + ช่วงปกติ</text>
-<text x="505.0" y="223.0" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">เทียบหลายวิธี: Liu 2026; Jaikla 2026</text>
+<text x="505.0" y="223.0" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">เทียบหลายวิธี: Liu 2026; Jaikla 2027</text>
 <rect x="660" y="40" width="200" height="96" rx="12" fill="#94a3b8" fill-opacity="0.14" stroke="#94a3b8" stroke-width="2"/>
 <text x="760.0" y="68.0" font-size="16" text-anchor="middle" fill="currentColor" font-weight="bold" opacity="1">เตือนก่อนยาใกล้หมด</text>
 <text x="760.0" y="92.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ใช้ค่าที่คาดคำนวณ</text>
 <text x="760.0" y="111.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">จุดสั่งซื้อ (สูตร)</text>
-<text x="760.0" y="153.0" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">SS และ ROP: Jaikla 2026</text>
+<text x="760.0" y="153.0" font-size="11.5" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">SS และ ROP: Jaikla 2027</text>
 <rect x="660" y="190" width="200" height="96" rx="12" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2"/>
 <text x="760.0" y="218.0" font-size="16" text-anchor="middle" fill="#14b8a6" font-weight="bold" opacity="1">ขั้นที่ 2: ตรวจผิดปกติ</text>
 <text x="760.0" y="242.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.75">ค่าจริงเกินขอบบน</text>
@@ -451,8 +466,8 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 <path d="M602.0,176.0 Q640.0,192.0 656.0,236.0" fill="none" stroke="#14b8a6" stroke-width="2.2" marker-end="url(#a-teal)"/>
 <path d="M862.0,88.0 Q888.0,96.0 896.0,140.0" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#a-amber)"/>
 <path d="M862.0,236.0 Q888.0,230.0 896.0,190.0" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#a-amber)"/>
-<text x="950.0" y="266.0" font-size="12" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">ระบบเป็นผู้ช่วยเฝ้าระวัง</text>
-<text x="950.0" y="283.0" font-size="12" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">ไม่ได้ตัดสินแทน</text>
+<text x="950.0" y="266.0" font-size="12" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">ผลออกเป็นไฟล์ CSV</text>
+<text x="950.0" y="283.0" font-size="12" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.65">คนเป็นผู้ตัดสิน</text>
 <rect x="10" y="324" width="22" height="14" rx="3" fill="#14b8a6" fill-opacity="0.25" stroke="#14b8a6" stroke-width="2"/>
 <text x="40.0" y="336.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">ส่วนที่เป็น AI</text>
 <rect x="240" y="324" width="22" height="14" rx="3" fill="#94a3b8" fill-opacity="0.25" stroke="#94a3b8" stroke-width="2"/>
@@ -463,201 +478,226 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 </svg>
 </div>
 
-ขั้นที่ 1 ให้ผลสองอย่างคือ ค่าที่คาดและขอบบนของช่วงปกติ นำไปใช้ต่อ 2 ทาง: คำนวณจุดสั่งซื้อเพื่อเตือนยาใกล้หมด และเทียบขอบบนกับค่าจริงเพื่อตรวจความผิดปกติ ผลทุกรายการให้เภสัชกรตรวจ
+ขั้นที่ 1 ให้ผลสองอย่างคือ ค่าที่คาดและขอบบนของช่วงปกติ นำไปใช้ต่อ 2 ทาง: คำนวณจุดสั่งซื้อเพื่อเตือนยาใกล้หมด (ควรสั่งเท่าไร) และเทียบขอบบนกับค่าจริงเพื่อตรวจความผิดปกติ (สัปดาห์ที่ใช้เกินที่คาด) ผลทุกรายการให้เภสัชกรตรวจ
 
 | | ขั้นที่ 1: พยากรณ์ | ขั้นที่ 2: ตรวจผิดปกติ |
 |---|---|---|
 | ชื่องาน | Time series forecasting | Anomaly detection |
 | ชนิด ML | Supervised: **Regression** (ผลเป็นตัวเลข) | ไม่ต้องมีป้ายความผิดปกติ (แนว Unsupervised) |
-| อินพุต | ยอดใช้รายสัปดาห์ในอดีตของยาแต่ละชนิด | ยอดใช้จริง + ค่าที่คาดและขอบบนจากขั้นที่ 1 |
-| ผลลัพธ์ | จำนวนหลอดที่คาดในสัปดาห์ถัดไป + ขอบบน | รายการสัปดาห์ที่เกินคาด พร้อมคะแนนและเหตุผล |
+| อินพุต | ยอดใช้รายสัปดาห์ในอดีตของยาแต่ละชนิด (ไฟล์ CSV) | ยอดใช้จริง + ค่าที่คาดและขอบบนจากขั้นที่ 1 |
+| ผลลัพธ์ (CSV) | ตารางพยากรณ์ (ค่าที่คาด + ขอบบน) และตารางเตือนสั่งซื้อ (ยาคงเหลือ จุดสั่งซื้อ จำนวนที่ควรสั่ง) | ตารางสัปดาห์ผิดปกติ (ค่าจริง ขอบบน คะแนน) |
 
-#### 4.1 แผนที่วิธีการจากงานวิจัย
+#### 4.1 วิธีที่เลือกและวิธีที่เทียบ
+
+**ตารางสรุป:** แต่ละขั้นมี **วิธีที่เลือก 1 วิธี** และ **ตัวเทียบ 3 วิธี**
+
+| ขั้น | วิธีที่เลือก | ตัวเทียบ 1 (เส้นฐาน) | ตัวเทียบ 2 | ตัวเทียบ 3 |
+|---|---|---|---|---|
+| ขั้นที่ 1: พยากรณ์ | จัดประเภทยาด้วย ADI-CV² แล้วใช้ **SES** กับยาที่ใช้สม่ำเสมอ และ **TSB** กับยาที่ใช้ไม่บ่อย | Naïve | LightGBM (Tweedie) | Linear Regression |
+| ขั้นที่ 2: ตรวจผิดปกติ | ขอบบนจากควอนไทล์ของค่าคลาดเคลื่อนการพยากรณ์ | เกณฑ์คงที่ (control chart) | ขอบบนแบบ ± 1.96σ | ตัดการเตือนที่ไม่เด่น (pruning) |
 
 <div align="center">
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 982" style="max-width:1000px" font-family="Sarabun, 'Leelawadee UI', Tahoma, sans-serif" font-size="15" fill="currentColor">
-<text x="10.0" y="28.0" font-size="18" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">แผนที่วิธีการจากงานวิจัย: แต่ละขั้นมีวิธีอะไรบ้าง และโครงงานนี้เลือกอะไร</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 1056" style="max-width:1000px" font-family="Sarabun, 'Leelawadee UI', Tahoma, sans-serif" font-size="15" fill="currentColor">
+<text x="10.0" y="28.0" font-size="18" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">แผนที่วิธีการ: วิธีที่เลือก วิธีที่เทียบ (ขั้นละ 3) และวิธีที่ไม่ใช้</text>
 <text x="10.0" y="50.0" font-size="12.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65">ตัวเอียงในกล่อง = งานวิจัยที่ใช้วิธีนั้น · ผลและเหตุผลอยู่ในตารางใต้ภาพ</text>
-<rect x="10" y="64" width="980" height="90" rx="10" fill="#94a3b8" fill-opacity="0.05" stroke="none"/>
-<text x="20.0" y="105.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">เตรียมข้อมูล</text>
-<text x="20.0" y="125.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">ซอฟต์แวร์</text>
+<rect x="10" y="64" width="980" height="164" rx="10" fill="#94a3b8" fill-opacity="0.05" stroke="none"/>
+<text x="20.0" y="142.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">เตรียมข้อมูล</text>
+<text x="20.0" y="162.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">ซอฟต์แวร์</text>
 <rect x="170" y="76" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="180.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">รวมรายสัปดาห์ เติมศูนย์</text>
-<text x="180.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026</text>
-<text x="180.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ศูนย์คือข้อมูล ไม่ใช่ค่าหาย</text>
+<text x="180.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">สร้างข้อมูลจำลอง</text>
+<text x="180.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">ตามคอลัมน์ของโรงพยาบาล</text>
+<text x="180.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เลี่ยงข้อมูลผู้ป่วยจริง</text>
 <rect x="378" y="76" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="388.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">จัดประเภท ADI-CV²</text>
-<text x="388.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Syntetos &amp; Boylan 2005; Jaikla 2026</text>
-<text x="388.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">แยกยาใช้สม่ำเสมอ/ไม่บ่อย</text>
+<text x="388.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">รวมรายสัปดาห์ เติมศูนย์</text>
+<text x="388.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026</text>
+<text x="388.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ศูนย์คือข้อมูล ไม่ใช่ค่าหาย</text>
 <rect x="586" y="76" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="596.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">แบ่งข้อมูลตามเวลา</text>
-<text x="596.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">FPP3; Barrow 2026</text>
-<text x="596.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">rolling origin</text>
-<rect x="794" y="76" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="804.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">แบ่งข้อมูลแบบสุ่ม</text>
-<text x="804.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Biadigilign 2026</text>
-<text x="804.0" y="132.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ข้อมูลอนาคตรั่วเข้าชุดฝึก</text>
-<rect x="10" y="162" width="980" height="238" rx="10" fill="#14b8a6" fill-opacity="0.07" stroke="none"/>
-<text x="20.0" y="277.0" font-size="15" text-anchor="start" fill="#14b8a6" font-weight="bold" opacity="1">ขั้นที่ 1 พยากรณ์</text>
-<text x="20.0" y="297.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">AI</text>
-<rect x="170" y="174" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="180.0" y="195.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Naïve (ค่าสัปดาห์ก่อน)</text>
-<text x="180.0" y="213.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026; Barrow 2026</text>
-<text x="180.0" y="230.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เส้นฐานที่ทุกวิธีต้องชนะ</text>
-<rect x="378" y="174" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="388.0" y="195.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">SES / ETS</text>
-<text x="388.0" y="213.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Jaikla 2026; Barrow 2026</text>
-<text x="388.0" y="230.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ตัวตั้งต้น: ยาใช้สม่ำเสมอ</text>
-<rect x="586" y="174" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="596.0" y="195.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">TSB</text>
-<text x="596.0" y="213.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Barrow 2026</text>
-<text x="596.0" y="230.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ตัวตั้งต้น: ยาใช้ไม่บ่อย</text>
-<rect x="794" y="174" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="804.0" y="195.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">LightGBM (Tweedie)</text>
-<text x="804.0" y="213.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026</text>
-<text x="804.0" y="230.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">โมเดล ML หลักที่จะเทียบ</text>
-<rect x="170" y="248" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="180.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">FFBP (โครงข่ายประสาท)</text>
-<text x="180.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">วิชาที่เรียน; Al Mutair 2025</text>
-<text x="180.0" y="304.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">โครงข่ายขนาดเล็ก</text>
-<rect x="378" y="248" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="388.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Croston</text>
-<text x="388.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Jaikla 2026</text>
-<text x="388.0" y="304.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ใช้ TSB แทน (Barrow 2026)</text>
-<rect x="586" y="248" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="596.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Random Forest</text>
-<text x="596.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu 2026</text>
-<text x="596.0" y="304.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: แย่ในกลุ่ม lumpy</text>
-<rect x="794" y="248" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="804.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">ARIMA</text>
-<text x="804.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu 2026</text>
-<text x="804.0" y="304.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: แย่สุดในงานของ Liu</text>
-<rect x="170" y="322" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="180.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">LSTM</text>
-<text x="180.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu 2026</text>
-<text x="180.0" y="378.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ผิดราว 2 เท่าของ LightGBM</text>
+<text x="596.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">จัดประเภท ADI-CV²</text>
+<text x="596.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Syntetos &amp; Boylan 2005; Jaikla 2027</text>
+<text x="596.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">แยกยาใช้สม่ำเสมอ/ไม่บ่อย</text>
+<rect x="794" y="76" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="804.0" y="97.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">แบ่งข้อมูลตามเวลา</text>
+<text x="804.0" y="115.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">FPP3; Barrow 2026</text>
+<text x="804.0" y="132.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">rolling origin</text>
+<rect x="170" y="150" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="180.0" y="171.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">แบ่งข้อมูลแบบสุ่ม</text>
+<text x="180.0" y="189.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Biadigilign 2026</text>
+<text x="180.0" y="206.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ข้อมูลอนาคตรั่วเข้าชุดฝึก</text>
+<rect x="10" y="236" width="980" height="238" rx="10" fill="#14b8a6" fill-opacity="0.07" stroke="none"/>
+<text x="20.0" y="351.0" font-size="15" text-anchor="start" fill="#14b8a6" font-weight="bold" opacity="1">ขั้นที่ 1 พยากรณ์</text>
+<text x="20.0" y="371.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">AI</text>
+<rect x="170" y="248" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="180.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">SES (ยาใช้สม่ำเสมอ)</text>
+<text x="180.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Jaikla 2027; Barrow 2026 (ETS)</text>
+<text x="180.0" y="304.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">วิธีที่เลือก (ตามประเภทยา)</text>
+<rect x="378" y="248" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="388.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">TSB (ยาใช้ไม่บ่อย)</text>
+<text x="388.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Barrow 2026 (อ้าง Teunter 2011)</text>
+<text x="388.0" y="304.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">วิธีที่เลือก (ตามประเภทยา)</text>
+<rect x="586" y="248" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="596.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Naïve (ค่าสัปดาห์ก่อน)</text>
+<text x="596.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026; Barrow 2026</text>
+<text x="596.0" y="304.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบ 1: เส้นฐาน</text>
+<rect x="794" y="248" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="804.0" y="269.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">LightGBM (Tweedie)</text>
+<text x="804.0" y="287.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026</text>
+<text x="804.0" y="304.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบ 2: ตัวแทน ML</text>
+<rect x="170" y="322" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="180.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Linear Regression</text>
+<text x="180.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Almaktoom 2025 (ยาควบคุม)</text>
+<text x="180.0" y="378.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบ 3: Regression เชิงเส้น</text>
 <rect x="378" y="322" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="388.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">ลูกผสม NPAR-ANN</text>
-<text x="388.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Al Mutair 2025</text>
-<text x="388.0" y="378.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ทดสอบบนข้อมูล 24 จุด</text>
+<text x="388.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">FFBP (ANN backprop)</text>
+<text x="388.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">วิชาที่เรียน; Al Mutair 2025</text>
+<text x="388.0" y="378.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ตัดเพื่อเหลือตัวเทียบ 3</text>
 <rect x="586" y="322" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="596.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">THieF (ลำดับชั้นเวลา)</text>
-<text x="596.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Barrow 2026</text>
-<text x="596.0" y="378.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ซับซ้อน เก็บไว้ต่อยอด</text>
-<rect x="10" y="408" width="980" height="90" rx="10" fill="#94a3b8" fill-opacity="0.05" stroke="none"/>
-<text x="20.0" y="449.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">เตือนยาใกล้หมด</text>
-<text x="20.0" y="469.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">สูตร</text>
-<rect x="170" y="420" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="180.0" y="441.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">SS, ROP และ Qt</text>
-<text x="180.0" y="459.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Jaikla 2026</text>
-<text x="180.0" y="476.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ใช้ค่าพยากรณ์แทนค่าเฉลี่ย</text>
-<rect x="378" y="420" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="388.0" y="441.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">สต็อกขั้นต่ำยาจำเป็น</text>
-<text x="388.0" y="459.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Jaikla 2026</text>
-<text x="388.0" y="476.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ยาผู้ป่วยระยะท้ายขาดไม่ได้</text>
-<rect x="586" y="420" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="596.0" y="441.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ควอนไทล์ช่วงเวลารอ</text>
-<text x="596.0" y="459.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Barrow 2026</text>
-<text x="596.0" y="476.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบกับสูตร Z × σ</text>
-<rect x="10" y="506" width="980" height="238" rx="10" fill="#14b8a6" fill-opacity="0.07" stroke="none"/>
-<text x="20.0" y="621.0" font-size="15" text-anchor="start" fill="#14b8a6" font-weight="bold" opacity="1">ขั้นที่ 2 ตรวจผิดปกติ</text>
-<text x="20.0" y="641.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">AI</text>
-<rect x="170" y="518" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="180.0" y="539.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ค่าจริงเกินขอบบนที่คาด</text>
-<text x="180.0" y="557.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hundman 2018; Xiaoyang 2025</text>
-<text x="180.0" y="574.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ตัวตั้งต้น: ใช้ผลขั้นที่ 1</text>
-<rect x="378" y="518" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="388.0" y="539.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ขอบบนจากควอนไทล์จริง</text>
-<text x="388.0" y="557.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hundman 2018; Xiaoyang 2025</text>
-<text x="388.0" y="574.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ไม่สมมติว่าเป็นการแจกแจงปกติ</text>
-<rect x="586" y="518" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="596.0" y="539.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ขอบบนแบบ ± 1.96σ</text>
-<text x="596.0" y="557.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">FPP3</text>
-<text x="596.0" y="574.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">สมมติการแจกแจงปกติ</text>
-<rect x="794" y="518" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="804.0" y="539.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ตัดการเตือนที่ไม่เด่น</text>
-<text x="804.0" y="557.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hundman 2018</text>
-<text x="804.0" y="574.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ลดการเตือนผิด</text>
-<rect x="170" y="592" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="180.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">เกณฑ์คงที่ / control chart</text>
-<text x="180.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Epstein 2016</text>
-<text x="180.0" y="648.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เส้นฐานของขั้นที่ 2</text>
-<rect x="378" y="592" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="388.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Isolation Forest</text>
-<text x="388.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu, Ting &amp; Zhou 2008</text>
-<text x="388.0" y="648.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ข้อมูลเรามีมิติเดียว</text>
-<rect x="586" y="592" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="596.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Supervised (Random Forest)</text>
-<text x="596.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Knight 2022</text>
-<text x="596.0" y="648.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ไม่มีป้ายเหตุผิดปกติ</text>
-<rect x="794" y="592" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="804.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Semi-supervised</text>
-<text x="804.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Bertsimas 2025</text>
-<text x="804.0" y="648.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ต้องมีป้ายบางส่วน</text>
+<text x="596.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Croston</text>
+<text x="596.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Jaikla 2027</text>
+<text x="596.0" y="378.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ใช้ TSB แทน (Barrow 2026)</text>
+<rect x="794" y="322" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="804.0" y="343.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Random Forest</text>
+<text x="804.0" y="361.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu 2026</text>
+<text x="804.0" y="378.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: แย่ในกลุ่ม lumpy</text>
+<rect x="170" y="396" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="180.0" y="417.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">ARIMA</text>
+<text x="180.0" y="435.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu 2026</text>
+<text x="180.0" y="452.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: แย่สุดในงานของ Liu</text>
+<rect x="378" y="396" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="388.0" y="417.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">LSTM</text>
+<text x="388.0" y="435.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu 2026</text>
+<text x="388.0" y="452.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ผิดราว 2 เท่าของ LightGBM</text>
+<rect x="586" y="396" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="596.0" y="417.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">ลูกผสม NPAR-ANN</text>
+<text x="596.0" y="435.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Al Mutair 2025</text>
+<text x="596.0" y="452.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ทดสอบบนข้อมูล 24 จุด</text>
+<rect x="794" y="396" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="804.0" y="417.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">THieF (ลำดับชั้นเวลา)</text>
+<text x="804.0" y="435.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Barrow 2026</text>
+<text x="804.0" y="452.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ซับซ้อน เก็บไว้ต่อยอด</text>
+<rect x="10" y="482" width="980" height="90" rx="10" fill="#94a3b8" fill-opacity="0.05" stroke="none"/>
+<text x="20.0" y="523.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">เตือนยาใกล้หมด</text>
+<text x="20.0" y="543.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">สูตร</text>
+<rect x="170" y="494" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="180.0" y="515.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">SS, ROP และ Qt</text>
+<text x="180.0" y="533.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Jaikla 2027</text>
+<text x="180.0" y="550.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ใช้ค่าพยากรณ์แทนค่าเฉลี่ย</text>
+<rect x="378" y="494" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="388.0" y="515.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">สต็อกขั้นต่ำยาจำเป็น</text>
+<text x="388.0" y="533.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Jaikla 2027</text>
+<text x="388.0" y="550.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ยาผู้ป่วยระยะท้ายขาดไม่ได้</text>
+<rect x="586" y="494" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="596.0" y="515.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">ควอนไทล์ช่วงเวลารอ</text>
+<text x="596.0" y="533.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Barrow 2026</text>
+<text x="596.0" y="550.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: เก็บไว้ต่อยอด ใช้สูตร Z × σ ก่อน</text>
+<rect x="10" y="580" width="980" height="238" rx="10" fill="#14b8a6" fill-opacity="0.07" stroke="none"/>
+<text x="20.0" y="695.0" font-size="15" text-anchor="start" fill="#14b8a6" font-weight="bold" opacity="1">ขั้นที่ 2 ตรวจผิดปกติ</text>
+<text x="20.0" y="715.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">AI</text>
+<rect x="170" y="592" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="180.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ขอบบนแบบควอนไทล์ของ error</text>
+<text x="180.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Xiaoyang 2025; Barrow 2026</text>
+<text x="180.0" y="648.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">วิธีที่เลือก: ใช้ผลขั้นที่ 1</text>
+<rect x="378" y="592" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="388.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">เกณฑ์คงที่ (control chart)</text>
+<text x="388.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">เทคนิคมาตรฐาน ไม่ใช้ผลพยากรณ์</text>
+<text x="388.0" y="648.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบ 1: เส้นฐาน</text>
+<rect x="586" y="592" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="596.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ขอบบนแบบ ± 1.96σ</text>
+<text x="596.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">FPP3</text>
+<text x="596.0" y="648.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบ 2: สมมติการแจกแจงปกติ</text>
+<rect x="794" y="592" width="200" height="66" rx="9" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="804.0" y="613.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ตัดการเตือนที่ไม่เด่น</text>
+<text x="804.0" y="631.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hundman 2018</text>
+<text x="804.0" y="648.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบ 3: ลดการเตือนผิด</text>
 <rect x="170" y="666" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="180.0" y="687.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">LSTM-Autoencoder</text>
-<text x="180.0" y="705.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Xiaoyang 2025</text>
-<text x="180.0" y="722.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: โมเดลใหญ่ ข้อมูลเราน้อย</text>
+<text x="180.0" y="687.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Isolation Forest</text>
+<text x="180.0" y="705.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Liu, Ting &amp; Zhou 2008</text>
+<text x="180.0" y="722.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ข้อมูลเรามีมิติเดียว</text>
 <rect x="378" y="666" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="388.0" y="687.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">วิธีกราฟ</text>
-<text x="388.0" y="705.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Okano 2026; Rosman 2023</text>
-<text x="388.0" y="722.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: ต้องใช้หลายรายการพร้อมกัน</text>
-<rect x="10" y="752" width="980" height="164" rx="10" fill="#94a3b8" fill-opacity="0.05" stroke="none"/>
-<text x="20.0" y="830.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">วัดผล</text>
-<text x="20.0" y="850.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">การประเมิน</text>
-<rect x="170" y="764" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="180.0" y="785.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">MASE</text>
-<text x="180.0" y="803.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hyndman &amp; Koehler 2006</text>
-<text x="180.0" y="820.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบกับ naïve โดยตรง</text>
-<rect x="378" y="764" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="388.0" y="785.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">wMAPE</text>
-<text x="388.0" y="803.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026</text>
-<text x="388.0" y="820.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ไม่หารด้วยศูนย์</text>
-<rect x="586" y="764" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="596.0" y="785.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Pinball loss / coverage</text>
-<text x="596.0" y="803.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Barrow 2026; Xiaoyang 2025</text>
-<text x="596.0" y="820.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">วัดคุณภาพขอบบน</text>
-<rect x="794" y="764" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="804.0" y="785.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ใส่ความผิดปกติจำลอง</text>
-<text x="804.0" y="803.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Xiaoyang 2025</text>
-<text x="804.0" y="820.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">แทนป้ายที่ไม่มี</text>
+<text x="388.0" y="687.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Supervised (Random Forest)</text>
+<text x="388.0" y="705.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Knight 2022</text>
+<text x="388.0" y="722.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ไม่มีป้ายเหตุผิดปกติ</text>
+<rect x="586" y="666" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="596.0" y="687.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">Semi-supervised</text>
+<text x="596.0" y="705.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Bertsimas 2025</text>
+<text x="596.0" y="722.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ต้องมีป้ายบางส่วน</text>
+<rect x="794" y="666" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="804.0" y="687.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">LSTM-Autoencoder</text>
+<text x="804.0" y="705.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Xiaoyang 2025</text>
+<text x="804.0" y="722.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: โมเดลใหญ่ ข้อมูลเราน้อย</text>
+<rect x="170" y="740" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="180.0" y="761.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">วิธีกราฟ</text>
+<text x="180.0" y="779.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">Okano 2026; Rosman 2023</text>
+<text x="180.0" y="796.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: ต้องใช้หลายรายการพร้อมกัน</text>
+<rect x="10" y="826" width="980" height="164" rx="10" fill="#94a3b8" fill-opacity="0.05" stroke="none"/>
+<text x="20.0" y="904.0" font-size="15" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">วัดผล</text>
+<text x="20.0" y="924.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.65" font-style="italic">การประเมิน</text>
 <rect x="170" y="838" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="180.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Precision, Recall, F1</text>
-<text x="180.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hundman 2018; Xiaoyang 2025</text>
-<text x="180.0" y="894.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">+ เตือนผิดต่อเดือน</text>
+<text x="180.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">MASE</text>
+<text x="180.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hyndman &amp; Koehler 2006</text>
+<text x="180.0" y="894.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">เทียบกับ naïve โดยตรง</text>
 <rect x="378" y="838" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="388.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ตรวจพบเร็วแค่ไหน</text>
-<text x="388.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Knight 2022</text>
-<text x="388.0" y="894.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">นับเป็นสัปดาห์</text>
-<rect x="586" y="838" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="596.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">MAPE</text>
-<text x="596.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">FPP3</text>
-<text x="596.0" y="894.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.75">ไม่ใช้: หารด้วยศูนย์ไม่ได้</text>
-<rect x="10" y="942" width="26" height="16" rx="4" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
-<text x="44.0" y="955.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">ใช้ / ตัวตั้งต้น</text>
-<rect x="190" y="942" width="26" height="16" rx="4" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="224.0" y="955.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">จะเทียบ (อยู่ในขอบเขต)</text>
-<rect x="420" y="942" width="26" height="16" rx="4" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
-<text x="454.0" y="955.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">ไม่ใช้ (พร้อมเหตุผล)</text>
-<rect x="640" y="942" width="26" height="16" rx="4" fill="#14b8a6" fill-opacity="0.07"/>
-<text x="674.0" y="955.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">แถวพื้นสีเขียว = ขั้นที่เป็น AI</text>
+<text x="388.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">wMAPE</text>
+<text x="388.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Liu 2026</text>
+<text x="388.0" y="894.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ไม่หารด้วยศูนย์</text>
+<rect x="586" y="838" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="596.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Pinball loss / coverage</text>
+<text x="596.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Barrow 2026; Xiaoyang 2025</text>
+<text x="596.0" y="894.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">วัดคุณภาพขอบบน</text>
+<rect x="794" y="838" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="804.0" y="859.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ใส่ความผิดปกติจำลอง</text>
+<text x="804.0" y="877.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Xiaoyang 2025</text>
+<text x="804.0" y="894.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">แทนป้ายที่ไม่มี</text>
+<rect x="170" y="912" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="180.0" y="933.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">Precision, Recall, F1</text>
+<text x="180.0" y="951.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Hundman 2018; Xiaoyang 2025</text>
+<text x="180.0" y="968.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">+ เตือนผิดต่อเดือน</text>
+<rect x="378" y="912" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="388.0" y="933.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">ตรวจพบเร็วแค่ไหน</text>
+<text x="388.0" y="951.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">Knight 2022</text>
+<text x="388.0" y="968.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">นับเป็นสัปดาห์</text>
+<rect x="586" y="912" width="200" height="66" rx="9" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="596.0" y="933.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">แพทย์ทดสอบกับข้อมูลจริง</text>
+<text x="596.0" y="951.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">ที่ปรึกษาร่วม</text>
+<text x="596.0" y="968.0" font-size="11.5" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.85">ส่งผลสรุปกลับมาปรับ</text>
+<rect x="794" y="912" width="200" height="66" rx="9" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="804.0" y="933.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="bold" opacity="0.55">MAPE</text>
+<text x="804.0" y="951.0" font-size="11" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.45" font-style="italic">FPP3</text>
+<text x="804.0" y="968.0" font-size="11.5" text-anchor="start" fill="#ef4444" font-weight="normal" opacity="0.8">ไม่ใช้: หารด้วยศูนย์ไม่ได้</text>
+<rect x="10" y="1016" width="26" height="16" rx="4" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2.2"/>
+<text x="44.0" y="1029.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">วิธีที่เลือก / ขั้นตอนที่ใช้</text>
+<rect x="190" y="1016" width="26" height="16" rx="4" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="224.0" y="1029.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">วิธีที่เทียบ (ขั้นละ 3)</text>
+<rect x="420" y="1016" width="26" height="16" rx="4" fill="#94a3b8" fill-opacity="0.08" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="454.0" y="1029.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">ไม่ใช้ (พร้อมเหตุผล)</text>
+<rect x="640" y="1016" width="26" height="16" rx="4" fill="#14b8a6" fill-opacity="0.07"/>
+<text x="674.0" y="1029.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="1">แถวพื้นสีเขียว = ขั้นที่เป็น AI</text>
 </svg>
 </div>
 
-**ผลต่างกันอย่างไร และเลือกอะไรเพราะอะไร**
+ภาพแสดงทุกวิธีที่พบในงานวิจัยที่อ่าน พร้อมป้ายงานวิจัย และสถานะ: **ทึบ** = วิธีที่เลือกหรือขั้นตอนที่ใช้ **เส้นประ** = ตัวเทียบ **จาง** = ไม่ใช้หรือเป็นตัวสำรอง (เหตุผลเขียนในกล่อง) วิธีที่ไม่ใช้เป็นข้อเสนอสำหรับภาคนี้ ไม่ได้แปลว่าวิธีนั้นไม่ดี
 
-| ขั้น | สิ่งที่งานวิจัยพบ | โครงงานนี้เลือก | เหตุผล |
+**เหตุผลของวิธีที่เลือก**
+
+| ขั้น | สิ่งที่งานวิจัยพบ | เหตุผลที่เลือก | ข้อควรระวัง |
 |---|---|---|---|
-| เตรียมข้อมูล | Liu และ Jaikla จัดประเภทยาก่อนเลือกวิธี Barrow ใช้ TSB เมื่อสัปดาห์ที่เป็นศูนย์เกิน 40% Biadigilign แบ่งแบบสุ่มเพราะข้อมูลรายปีน้อย และยอมรับว่าเป็นข้อจำกัด | รายสัปดาห์ เติมศูนย์ จัดประเภทด้วย ADI-CV² แบ่งข้อมูลตามเวลา | ยาเสพติดในโรงพยาบาลชุมชนน่าจะมีสัปดาห์ศูนย์มาก ต้องรู้ประเภทก่อนเลือกวิธี และแบ่งแบบสุ่มจะทำให้ข้อมูลอนาคตรั่ว |
-| ขั้นที่ 1 | ไม่มีวิธีเดียวชนะทุกกลุ่ม: LightGBM ดีสุดโดยรวมแต่ชนะ naïve เพียงราว 3 จุดเปอร์เซ็นต์ และแพ้ naïve ในกลุ่ม intermittent (Liu) ETS ดีกว่า TSB โดยเฉลี่ย (Barrow) SES เหมาะกับยาที่ใช้สม่ำเสมอ (Jaikla) | **ตัวตั้งต้น:** SES และ TSB ตามประเภทยา **จะเทียบ:** Naïve, LightGBM-Tweedie, FFBP รวม 5 วิธี | วิธีง่ายเป็นเส้นฐานที่ต้องชนะก่อน LightGBM เป็นตัวแทน ML ที่ดีสุดในงานยาโรงพยาบาล FFBP เป็นโครงข่ายประสาทที่เรียนมาและรันได้บนเครื่องผู้จัดทำ |
-| ขั้นที่ 1 (ไม่ใช้) | ARIMA แย่สุด (80.44%) RF แย่ในกลุ่ม lumpy (58.12%) LSTM โดยรวม 44.05% (Liu) NPAR-ANN ทดสอบบน 24 จุด (Al Mutair) THieF ซับซ้อนกว่าและเด่นเมื่อพยากรณ์ไกลหลายสัปดาห์ (Barrow) | ไม่ใช้ Croston, RF, ARIMA, LSTM, ลูกผสม, THieF | ใช้ TSB แทน Croston เพราะปรับค่าทุกสัปดาห์ ไม่ใช่เฉพาะสัปดาห์ที่มีการใช้ (Barrow) ที่เหลือผลไม่ดีในงานที่อ่าน หรือต้องการข้อมูลมากกว่าที่น่าจะได้ |
-| เตือนยาใกล้หมด | Jaikla ใช้สูตร SS, ROP, Qt กับค่าเฉลี่ยในอดีต Barrow หาควอนไทล์จากค่าคลาดเคลื่อนช่วงเวลารอโดยไม่สมมติการแจกแจง | สูตรของ Jaikla โดยใช้ค่าพยากรณ์และค่าคลาดเคลื่อนจากขั้นที่ 1 + สต็อกขั้นต่ำยาจำเป็น เทียบกับวิธีควอนไทล์ของ Barrow | เชื่อมผลขั้นที่ 1 เข้ากับการสั่งซื้อ และยาผู้ป่วยระยะท้ายขาดไม่ได้ |
-| ขั้นที่ 2 | เกณฑ์แบบไม่สมมติการแจกแจงได้ Recall สูงกว่าแบบ Gaussian (80.0% เทียบ 66.7% ที่ Precision เท่ากัน) และการตัดการเตือนเพิ่ม Precision จาก 48.9% เป็น 87.5% (Hundman) เกณฑ์จากควอนไทล์ของค่าคลาดเคลื่อนได้ F1 0.78 เทียบเกณฑ์คงที่ 0.64 (Xiaoyang) | **ตัวตั้งต้น:** เตือนเมื่อค่าจริงเกินขอบบนจากควอนไทล์ของค่าคลาดเคลื่อน **จะเทียบ:** ขอบบน ±1.96σ, การตัดการเตือน, เกณฑ์คงที่ | ใช้ผลขั้นที่ 1 ต่อได้ทันที ไม่ต้องมีป้าย และข้อมูลที่มีศูนย์มากไม่น่าเป็นการแจกแจงปกติ |
-| ขั้นที่ 2 (ไม่ใช้) | Knight และ Bertsimas ต้องมีป้าย Xiaoyang ใช้โมเดล 1.9 ล้านพารามิเตอร์ วิธีกราฟต้องวิเคราะห์หลายรายการพร้อมกัน (Okano) | ไม่ใช้ Isolation Forest, supervised, semi-supervised, LSTM-AE, วิธีกราฟ | ข้อมูลเรามีไม่กี่ยา เป็นอนุกรมมิติเดียว และไม่มีป้ายเหตุผิดปกติ |
+| ขั้นที่ 1 | ไม่มีวิธีเดียวชนะทุกกลุ่ม: LightGBM ดีสุดโดยรวมแต่ชนะ naïve เพียงราว 3 จุดเปอร์เซ็นต์ (wMAPE 21.49% เทียบ 24.41%) และแพ้ naïve ในกลุ่ม intermittent 25 รายการ (62.17% เทียบ 43.48%) แต่ในกลุ่มนั้น LSTM ได้ 39.90% ดีกว่า naïve (Liu) Jaikla ใช้ SES กับกลุ่ม Smooth และ Erratic และ Croston กับกลุ่ม Intermittent และ Lumpy Barrow เลือก TSB เป็นวิธีสำหรับความต้องการไม่ต่อเนื่อง เพราะปรับค่าทุกช่วงเวลา ไม่ใช่เฉพาะช่วงที่มีการใช้ | วิธีง่าย เหมาะกับข้อมูลน้อยและมีศูนย์มาก มีงานโรงพยาบาลรองรับ และจัดประเภทก่อนเลือกวิธีเป็นแนวเดียวกับ Jaikla และ Liu | Barrow พบว่าในอนุกรมรายวัน 34 ยา (ศูนย์เฉลี่ย 52.71%) ETS ดีกว่า TSB โดยเฉลี่ย จึงเป็นไปได้ที่ TSB ไม่ชนะ ให้ผลทดสอบเป็นผู้ตัดสิน และผลของ LSTM ในกลุ่ม intermittent ของ Liu เป็นสิ่งที่ภาคนี้ไม่ได้ทดสอบ |
+| ขั้นที่ 2 | ตรวจจากค่าคลาดเคลื่อนของการพยากรณ์ได้โดยไม่ต้องมีป้าย (Hundman) เกณฑ์แบบไม่สมมติการแจกแจงได้ Recall 80.0% เทียบ 66.7% ของแบบ Gaussian ที่ Precision 87.5% เท่ากัน (Hundman) ระบบเต็มของ Xiaoyang ที่ปรับเทียบแบบ conformal ได้ F1 0.78 เมื่อแทนด้วยเกณฑ์คงที่ได้ 0.64 Barrow หาควอนไทล์จากค่าคลาดเคลื่อนจริงแบบไม่สมมติการแจกแจง | ใช้ผลขั้นที่ 1 ต่อได้ทันที ไม่ต้องมีป้าย และข้อมูลที่มีศูนย์มากไม่น่าเป็นการแจกแจงปกติ จึงใช้ขอบบนจากควอนไทล์ของค่าคลาดเคลื่อนในช่วงปรับเทียบ | การใช้เฉพาะส่วนควอนไทล์ของค่าคลาดเคลื่อนเป็นการประยุกต์ของผู้จัดทำ ไม่ใช่วิธีที่งานใดทดสอบแยกต่างหาก งานต้นแบบใช้ข้อมูลยานอวกาศและค้าปลีก ยังไม่มีงานที่ใช้กับยาเสพติดในโรงพยาบาลเล็ก |
+
+**เหตุผลของตัวเทียบ 3 วิธี**
+
+| ตัวเทียบ | เหตุผลที่เลือกเทียบ | สถานะหลักฐาน |
+|---|---|---|
+| Naïve / เกณฑ์คงที่ | Naïve เป็นเส้นฐานที่วิธีที่เลือกต้องชนะ Liu ใช้ naïve (lag-1) เป็นคู่เทียบที่แข็งและใกล้กับวิธีที่เภสัชกรกะเอง เกณฑ์คงที่ คือ μ ± kσ ของยอดใช้ในอดีตโดยไม่ใช้ผลพยากรณ์ (แนว control chart) เป็นเส้นฐานของขั้นที่ 2 | Naïve: อ่านเต็ม (Liu, Barrow) เกณฑ์คงที่: เป็นเทคนิคมาตรฐาน ไม่ใช่วิธีของงานใดงานหนึ่ง (Epstein ใช้ control chart ประเมินผลการกระทบยอด Campbell และ Facchinetti อ่านแค่ชื่อเรื่อง) |
+| LightGBM (Tweedie) / ขอบบน ± 1.96σ | ตัวแทนของวิธี ML ที่ดีที่สุดโดยรวมในงานยาโรงพยาบาล (Liu) และช่วงพยากรณ์มาตรฐานที่สมมติการแจกแจงปกติ (FPP3) | อ่านเต็ม (Liu, FPP3) |
+| Linear Regression / ตัดการเตือนที่ไม่เด่น | Linear Regression เป็นวิธีที่ผู้จัดทำเรียนมา ตีความง่าย ใช้ lag เป็นอินพุตตามตารางในภาพอธิบายขั้นที่ 1.1 และเป็น Regression ที่จะใช้เทียบกับ GA ในรอบต่อไป การตัดการเตือนเป็นขั้นที่ Hundman ใช้ลดการเตือนผิด (Precision เพิ่มจาก 48.9% เป็น 87.5% ในข้อมูลยานอวกาศ) | Linear Regression: Almaktoom (บทคัดย่อ) พบว่าดีที่สุดกับยาควบคุม 2 จาก 5 ชนิด (Tramadol และ Clonazepam) ส่วน Exponential Smoothing ดีที่สุดกับ Codeine และ Lorazepam pruning: อ่านเต็ม (Hundman) |
+
+**วิธีที่ตัดจากตัวเทียบ:** FFBP (โครงข่ายประสาทเทียมแบบ backpropagation) เพราะหลักฐานตรงอ่อนกว่า Linear Regression: Al Mutair ใช้ ANN กับข้อมูล 24 จุดในโมเดลลูกผสม ส่วน Akbar (บทคัดย่อ) ไม่ระบุการเทียบกับวิธีง่าย เก็บไว้เป็นงานต่อยอดถ้ามีเวลา
+
+**หมายเหตุ:** ขั้นตอนวิธีเชิงพันธุกรรม (GA) ที่อาจารย์ที่ปรึกษาหลักแนะนำ ไม่รวมในไฟล์นี้ วิเคราะห์แยกใน [ga-analysis.md](ga-analysis.md)
 
 #### 4.2 ตัวอย่างกระบวนการ (ข้อมูลจำลอง)
 
-ภาพในหัวข้อนี้ใช้ข้อมูลจำลองชุดเดียวกัน แบ่งตามเวลาเป็น **ฝึก** (สัปดาห์ 1-30) **ตรวจสอบเพื่อเลือกโมเดล** (31-40) และ **ทดสอบ** (41-52) ภาพ 1.2 เทียบเพียง 4 วิธีง่าย เพื่อให้เห็นขั้นตอน งานจริงเทียบ 5 วิธีตามหัวข้อ 4.1 ตัวเลขผลลัพธ์ในภาพ (รวมถึง MASE) ไม่ใช่ผลจริงของโรงพยาบาลหรือของงานวิจัยใด
+ภาพในหัวข้อนี้ใช้ข้อมูลจำลองชุดเดียวกัน แบ่งตามเวลาเป็น **ฝึก** (สัปดาห์ 1-30) **ตรวจสอบเพื่อเลือกโมเดล** (31-40) และ **ทดสอบ** (41-52) ภาพ 1.2 เทียบเพียง 4 วิธีง่าย เพื่อให้เห็นขั้นตอน งานจริงเทียบวิธีที่เลือกกับตัวเทียบ 3 วิธีตามหัวข้อ 4.1 ตัวเลขผลลัพธ์ในภาพ (รวมถึง MASE) ไม่ใช่ผลจริงของโรงพยาบาลหรือของงานวิจัยใด
 
 **ภาพอธิบายขั้นที่ 1.1: แปลงอนุกรมเวลาเป็นตาราง Regression**
 
@@ -735,12 +775,12 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 <text x="693.0" y="288.0" font-size="12.5" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.7">แต่ละแถวคือตัวอย่างฝึก 1 ตัวอย่าง (เลื่อนหน้าต่างไปทีละสัปดาห์)</text>
 <rect x="460" y="330" width="466" height="64" rx="10" fill="#14b8a6" fill-opacity="0.12" stroke="#14b8a6" stroke-width="1.5"/>
 <text x="693.0" y="355.0" font-size="14.5" text-anchor="middle" fill="#14b8a6" font-weight="bold" opacity="1">Linear Regression:  ŷ = b0 + b1·lag1 + b2·lag2 + b3·lag3 + b4·lag4</text>
-<text x="693.0" y="377.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.8">ตารางเดียวกันใช้กับ K-NN Regression, FFBP และ LightGBM ได้</text>
+<text x="693.0" y="377.0" font-size="13" text-anchor="middle" fill="currentColor" font-weight="normal" opacity="0.8">ตารางเดียวกันใช้กับ Linear Regression และ LightGBM ได้</text>
 <text x="10.0" y="420.0" font-size="12" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.6" font-style="italic">แนวคิดคุณลักษณะ lag: Liu และคณะ (2026) ใช้ lag 1, 2, 4, 8, 12, 26, 52 สัปดาห์ · ตัวเลขในภาพเป็นข้อมูลจำลอง</text>
 </svg>
 </div>
 
-นำยอดใช้ 4 สัปดาห์ก่อนหน้า (lag 1-4) เป็นอินพุต x และยอดสัปดาห์นี้เป็น y แต่ละแถวคือตัวอย่างฝึก 1 ตัวอย่าง ตารางนี้ป้อนเข้า LightGBM หรือ FFBP ได้ทันที
+นำยอดใช้ 4 สัปดาห์ก่อนหน้า (lag 1-4) เป็นอินพุต x และยอดสัปดาห์นี้เป็น y แต่ละแถวคือตัวอย่างฝึก 1 ตัวอย่าง ตารางนี้ป้อนเข้า LightGBM หรือ Linear Regression ได้ทันที
 
 - **หลักการจากงานวิจัย:** Liu และคณะ (2026) ใช้ lag 1, 2, 4, 8, 12, 26 และ 52 สัปดาห์ ร่วมกับค่าเฉลี่ยเคลื่อนที่และจำนวนสัปดาห์นับจากการใช้ครั้งล่าสุด Xiaoyang (2025) ใช้ lag และค่าเฉลี่ยเคลื่อนที่ในลักษณะเดียวกัน
 - **สิ่งที่โครงงานนี้ทำ:** ภาพใช้ lag 1-4 เพื่อให้เห็นง่าย งานจริงเลือก lag และคุณลักษณะตามข้อมูลที่ได้
@@ -870,7 +910,7 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 </svg>
 </div>
 
-ทุกวิธีฝึกด้วยสัปดาห์ 1-30 แล้วพยากรณ์ทีละสัปดาห์ในช่วงตรวจสอบ MA(4) และ SES ได้ MASE ใกล้กัน (0.81 และ 0.82) ภาพถัดไปใช้ SES เพราะเป็นตัวตั้งต้นตามหัวข้อ 4.1 ส่วน Linear Regression ได้ 1.43 แย่กว่า naïve เพราะข้อมูลจำลองไม่มีรูปแบบซ้ำ โมเดลจึงเรียนสัญญาณรบกวนเข้าไป
+ทุกวิธีฝึกด้วยสัปดาห์ 1-30 แล้วพยากรณ์ทีละสัปดาห์ในช่วงตรวจสอบ MA(4) และ SES ได้ MASE ใกล้กัน (0.81 และ 0.82) ภาพถัดไปใช้ SES เพราะเป็นวิธีที่เลือกสำหรับยาที่ใช้สม่ำเสมอตามหัวข้อ 4.1 ส่วน Linear Regression ได้ 1.43 แย่กว่า naïve เพราะข้อมูลจำลองไม่มีรูปแบบซ้ำ โมเดลจึงเรียนสัญญาณรบกวนเข้าไป
 
 - **หลักการจากงานวิจัย:** ต้องเทียบกับ naïve เสมอ (Liu, 2026; Barrow, 2026) MASE เทียบความคลาดเคลื่อนกับ naïve โดยตรง ค่าน้อยกว่า 1 แปลว่าดีกว่า และใช้กับข้อมูลที่มีศูนย์ได้ (Hyndman และ Koehler, 2006 ผ่าน FPP3) ประเมินแบบ rolling origin (FPP3; Barrow, 2026)
 - **สิ่งที่โครงงานนี้ทำ:** แยกช่วงตรวจสอบ (เลือกโมเดล) ออกจากช่วงทดสอบ (ใช้ตรวจผิดปกติ) เพื่อไม่ให้การเลือกโมเดลเห็นข้อมูลที่ใช้ประเมินผลสุดท้าย
@@ -883,7 +923,7 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 <text x="10.0" y="28.0" font-size="18" text-anchor="start" fill="currentColor" font-weight="bold" opacity="1">นำผลพยากรณ์ไปใช้: เตือนก่อนยาใกล้หมด</text>
 <text x="10.0" y="52.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.75">รับจากขั้นที่ 1: μ = ค่าพยากรณ์รายสัปดาห์ (SES) ≈ 4.5 หลอด และ σ = ค่าคลาดเคลื่อนของการพยากรณ์ ≈ 2.4 หลอด</text>
 <text x="10.0" y="72.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.75">SS = Z × σ × √LT = 1.282 × 2.4 × √2 ≈ 4.4 หลอด   ROP = μ × LT + SS = 4.5 × 2 + 4.4 ≈ 13.5 หลอด</text>
-<text x="10.0" y="92.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.75">สั่งเติมถึง Qt = μ × (LT + T) + SS ≈ 32 หลอด (สูตรตาม Jaikla 2026; LT = 2 สัปดาห์ และ T = 4 สัปดาห์ เป็นค่าสมมติ)</text>
+<text x="10.0" y="92.0" font-size="13" text-anchor="start" fill="currentColor" font-weight="normal" opacity="0.75">สั่งเติมถึง Qt = μ × (LT + T) + SS ≈ 32 หลอด (สูตรตาม Jaikla 2027; LT = 2 สัปดาห์ และ T = 4 สัปดาห์ เป็นค่าสมมติ)</text>
 <line x1="70" y1="375.0" x2="930" y2="375.0" stroke="currentColor" stroke-opacity="0.15"/>
 <text x="62.0" y="380.0" font-size="13" text-anchor="end" fill="currentColor" font-weight="normal" opacity="0.75">0</text>
 <line x1="70" y1="311.2" x2="930" y2="311.2" stroke="currentColor" stroke-opacity="0.15"/>
@@ -956,7 +996,7 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 
 รับค่าพยากรณ์รายสัปดาห์ (μ ≈ 4.5 หลอด) และค่าคลาดเคลื่อน (σ ≈ 2.4 หลอด) จากขั้นที่ 1 มาคำนวณจุดสั่งซื้อ (ROP ≈ 13.5 หลอด) เมื่อยาเหลือถึงจุดนี้ ระบบเตือนและบอกจำนวนที่ควรสั่งให้เติมถึงระดับ Qt ยามาถึงหลังรอ 2 สัปดาห์ ระหว่างรอยังมีสต็อกสำรอง (SS ≈ 4.4 หลอด)
 
-- **หลักการจากงานวิจัย** (Jaikla และคณะ, 2026): SS = Z × σ × √LT, ROP = μ × LT + SS, Qt = F × (L + T) + SS และจำนวนที่สั่ง = Qt − ยาคงเหลือ, Z = 1.282 ที่ระดับบริการ 90% และยาจำเป็นต่อชีวิตต้องมีสต็อกขั้นต่ำ 1-2 รอบการรักษา
+- **หลักการจากงานวิจัย** (Jaikla และคณะ, 2027): SS = Z × σ × √LT, ROP = μ × LT + SS, Qt = F × (L + T) + SS และจำนวนที่สั่ง = Qt − ยาคงเหลือ, Z = 1.282 ที่ระดับบริการ 90% และยาจำเป็นต่อชีวิตต้องมีสต็อกขั้นต่ำ 1-2 รอบการรักษา
 - **สิ่งที่โครงงานนี้ทำ:**
   - ใช้ **ค่าพยากรณ์และค่าคลาดเคลื่อนจากขั้นที่ 1** แทนค่าเฉลี่ยในอดีต
   - Jaikla ใช้เวลารอ 1 วันและรอบทบทวน 4 วัน (เบิกภายในโรงพยาบาล) ส่วน Barrow พบเวลารอยาจากภายนอกตั้งแต่ไม่กี่วันถึง 2 สัปดาห์ ภาพนี้สมมติ 2 สัปดาห์และ 4 สัปดาห์ **ค่าจริงต้องถามเภสัชกร**
@@ -1069,9 +1109,9 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 
 ใช้ SES ฝึกใหม่ด้วยสัปดาห์ 1-40 แล้วพยากรณ์ทีละสัปดาห์ในช่วง 41-52 สัปดาห์ 46 ใช้ 15 หลอด เกินขอบบน (9.2) จึงเตือน ส่วนสัปดาห์ 43 ใช้ 9 หลอด ยังต่ำกว่าขอบบน (9.5) จึงไม่เตือน
 
-- **หลักการจากงานวิจัย:** เตือนเมื่อค่าคลาดเคลื่อนของการพยากรณ์เกินเกณฑ์ โดยไม่ต้องมีป้าย (Hundman และคณะ, 2018; Xiaoyang, 2025) Hundman พบว่าเกณฑ์ต่ำกว่า 2 เท่าของส่วนเบี่ยงเบนมาตรฐานทำให้เตือนผิดมาก ช่วง ± 1.96σ คือช่วงพยากรณ์ 95% (FPP3)
+- **หลักการจากงานวิจัย:** เตือนเมื่อค่าคลาดเคลื่อนของการพยากรณ์เกินเกณฑ์ โดยไม่ต้องมีป้ายความผิดปกติ (Hundman และคณะ, 2018) และตั้งเกณฑ์จากค่าคลาดเคลื่อนในช่วงปรับเทียบ (Xiaoyang, 2025; Barrow และคณะ, 2026) Hundman พบว่าเกณฑ์ μ + zσ ที่ z ต่ำกว่า 2 ทำให้เตือนผิดมาก ช่วง ± 1.96σ คือช่วงพยากรณ์ 95% (FPP3)
 - **สิ่งที่โครงงานนี้ทำ:**
-  - ภาพใช้ ± 1.96σ เพราะอธิบายง่าย งานจริงใช้ขอบบนจากควอนไทล์ของค่าคลาดเคลื่อนเป็นตัวตั้งต้น แล้วเทียบกับแบบ ± 1.96σ
+  - ภาพใช้ ± 1.96σ เพราะอธิบายง่าย งานจริงใช้ขอบบนจากควอนไทล์ของค่าคลาดเคลื่อนเป็นวิธีที่เลือก แล้วเทียบกับแบบ ± 1.96σ เกณฑ์คงที่ และการตัดการเตือน
   - สัปดาห์ที่ถูกเตือนจะไม่ถูกนำกลับไปปรับโมเดล เพื่อไม่ให้ช่วงปกติกว้างขึ้นหลังเกิดเหตุจนจับเหตุถัดไปไม่ได้
   - ความกว้างของช่วงปรับตามจำนวนเตือนผิดที่เภสัชกรรับได้
 
@@ -1079,13 +1119,18 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 
 | | ทำในโครงงานนี้ | ไม่ทำ |
 |---|---|---|
-| ข้อมูล | ยอดจ่ายยาเสพติดให้โทษรายสัปดาห์ต่อยา ลบข้อมูลระบุตัวตนในโรงพยาบาล | ข้อมูลระดับผู้ป่วยหรือรายบุคลากร |
-| ขั้นที่ 1 | เทียบ 5 วิธี: Naïve, SES, TSB, LightGBM-Tweedie, FFBP | LSTM, ARIMA, ลูกผสม, THieF |
+| รูปแบบงาน | โปรแกรมอัลกอริทึม รับ CSV ให้ผล CSV | เว็บแอปพลิเคชัน |
+| ข้อมูล | **ข้อมูลจำลอง** สร้างตามคอลัมน์ที่ตกลงกับแพทย์ที่ปรึกษาร่วม | ใช้ข้อมูลผู้ป่วยจริงในการพัฒนา |
+| ขั้นที่ 1 | วิธีที่เลือก (SES/TSB ตามประเภทยา) เทียบกับ Naïve, LightGBM-Tweedie, Linear Regression | FFBP, LSTM, ARIMA, Random Forest, Croston, ลูกผสม, THieF |
 | เตือนยาใกล้หมด | SS, ROP, Qt จากผลขั้นที่ 1 + สต็อกขั้นต่ำยาจำเป็น | สั่งซื้ออัตโนมัติ |
-| ขั้นที่ 2 | เตือนสัปดาห์ที่เกินขอบบน เทียบเกณฑ์ 3 แบบ | ระบุตัวผู้กระทำผิด, โมเดลแบบมีป้าย |
-| ผลลัพธ์ | ตารางพยากรณ์ รายการเตือน และรายงานผลเทียบ | ระบบทะเบียน กระทบยอด และแดชบอร์ด (อยู่ใน `narcotic-tracking.md`) |
+| ขั้นที่ 2 | ขอบบนจากควอนไทล์ เทียบกับเกณฑ์คงที่, ± 1.96σ, การตัดการเตือนที่ไม่เด่น | ระบุตัวผู้กระทำผิด, โมเดลแบบมีป้าย, Isolation Forest |
+| ผลลัพธ์ | ไฟล์ CSV 3 ตาราง และรายงานผลเทียบ | ทะเบียนดิจิทัล กระทบยอด แดชบอร์ด ร่างรายงาน อย. (อยู่ใน `narcotic-tracking.md` เป็นแผนต่อยอด) |
 
-**ข้อมูลที่ต้องการ:** ยอดจ่ายยาจากระบบโรงพยาบาล (CSV/Excel) อย่างน้อยราว 1-2 ปี งานที่ศึกษาใช้ตั้งแต่ 26 สัปดาห์ (Jaikla) ถึง 4 ปี (Liu) ยังรอยืนยันกับเภสัชกรเรื่องการส่งออก ระยะย้อนหลัง จำนวนยา และเวลารอยา ถ้าข้อมูลจริงมาช้า จะพัฒนาด้วยข้อมูลจำลองที่มีสัดส่วนศูนย์ใกล้เคียงก่อน และระบุชัดว่าเป็นข้อมูลจำลอง
+**ข้อมูลจำลอง:** สร้างให้ครอบคลุมยาทั้ง 4 ประเภทตาม ADI-CV² (Smooth, Erratic, Intermittent, Lumpy) มีสัดส่วนสัปดาห์ที่เป็นศูนย์หลายระดับ และฉีดความผิดปกติจำลองในช่วงทดสอบ (Xiaoyang 2025 ใช้การเพิ่มหรือลดปริมาณ 30-50% เป็นแนวอ้างอิง) ระบุทุกครั้งว่าเป็นข้อมูลจำลอง
+
+**อินพุตที่คาดว่าต้องใช้ (ยังไม่ยืนยัน):** รหัสยา (ไม่ระบุตัวตน) สัปดาห์ จำนวนหลอดที่จ่าย และยาคงเหลือ ต้องรอรายการคอลัมน์จากแพทย์ที่ปรึกษาร่วม
+
+**กระบวนการพัฒนา:** พัฒนาและทดสอบบนข้อมูลจำลองจนโปรแกรมทำงานถูกต้อง แล้วส่งโปรแกรมให้แพทย์ที่ปรึกษาร่วมรันกับข้อมูลจริงเอง รอผลตอบกลับ แล้วปรับปรุงต่อ ผู้จัดทำไม่ได้รับข้อมูลผู้ป่วยจริง
 
 ### 6. วิธีวัดผล
 
@@ -1095,17 +1140,20 @@ $$\text{flag}_{d,t} = \mathbf{1}\left(y_{d,t} > \hat{q}^{(\tau)}_{d,t}\right) \q
 | คุณภาพของขอบบน | Pinball loss และสัดส่วนค่าจริงที่อยู่ในช่วง (coverage) | Barrow (2026); Xiaoyang (2025) |
 | การเตือนยาใกล้หมด | จำนวนสัปดาห์ที่ยาขาดเมื่อจำลองการสั่งตามระบบ | Liu (2026) วัดต้นทุนยาขาด/ยาเกิน |
 | การตรวจผิดปกติ | ใส่ความผิดปกติจำลองในช่วงทดสอบ แล้ววัด Precision, Recall, F1, จำนวนเตือนผิดต่อเดือน และกี่สัปดาห์จึงตรวจพบ | Xiaoyang (2025); Hundman (2018); Knight (2022) |
+| ความใช้ได้กับข้อมูลจริง | แพทย์ที่ปรึกษาร่วมรันโปรแกรมกับข้อมูลจริงเอง แล้วส่งผลสรุปกลับ (เสนอให้เป็นค่าสรุป เช่น MASE ของแต่ละวิธี และจำนวนเตือน ไม่ส่งข้อมูลดิบ ต้องตกลงกับแพทย์) | ข้อกำหนดของโครงงาน |
+
+**ข้อควรระวังเรื่องข้อมูลจำลอง:** ผลบนข้อมูลจำลองพิสูจน์ว่าโปรแกรมทำงานถูกต้อง แต่ไม่พิสูจน์ความแม่นกับข้อมูลจริง และวิธีที่ตรงกับกระบวนการสร้างข้อมูลจะชนะโดยธรรมชาติ จึงสร้างข้อมูลจำลองหลายแบบ (รวมแบบที่ไม่ตรงกับสมมติฐานของ SES เช่น มีแนวโน้มหรือการเปลี่ยนระดับ) และถือผลจากข้อมูลจริงของแพทย์เป็นข้อสรุปสุดท้าย
 
 ### 7. ผลที่คาดว่าจะได้และข้อจำกัด
 
 **ผลที่คาดว่าจะได้**
-- ตารางพยากรณ์รายสัปดาห์ต่อยา พร้อมขอบบนของช่วงปกติ
-- รายการยาที่ถึงจุดสั่งซื้อ พร้อมจำนวนที่ควรสั่ง
-- รายการสัปดาห์ที่ใช้เกินคาด พร้อมคะแนนให้เภสัชกรตรวจ
-- รายงานเทียบ 5 วิธีพยากรณ์และ 3 เกณฑ์เตือน ว่าวิธีใดเหมาะกับข้อมูลจริง
+- โปรแกรมอัลกอริทึมที่รับ CSV และให้ผลเป็น CSV 3 ตาราง: ตารางพยากรณ์ (ค่าที่คาด + ขอบบน) ตารางเตือนสั่งซื้อ และตารางสัปดาห์ผิดปกติ
+- รายงานเทียบวิธีที่เลือกกับตัวเทียบ 3 วิธีในแต่ละขั้น ว่าวิธีใดเหมาะกับข้อมูลลักษณะนี้
+- โปรแกรมที่แพทย์ที่ปรึกษาร่วมนำไปทดสอบกับข้อมูลจริงได้ และรอบปรับปรุงตามผลตอบกลับ
 
 **ข้อจำกัด**
-- ข้อมูลอาจน้อยจนวิธีง่ายชนะ ML (Liu พบกรณีนี้ในกลุ่ม intermittent) จะรายงานตามจริง
+- ผลทั้งหมดที่ผู้จัดทำวัดได้มาจากข้อมูลจำลอง ผลกับข้อมูลจริงขึ้นกับการทดสอบของแพทย์ที่ปรึกษาร่วม
+- ข้อมูลจริงอาจน้อยจนวิธีง่ายชนะ LightGBM (Liu พบกรณีนี้ในกลุ่ม intermittent ซึ่งมี 25 รายการ และ LSTM กลับดีกว่า naïve ในกลุ่มนั้น) จะรายงานตามจริงเป็นรายวิธี
 - ไม่มีเหตุผิดปกติจริงให้ทดสอบ ผลขั้นที่ 2 จึงเป็นผลบนความผิดปกติจำลอง
-- ยังไม่ยืนยันว่าส่งออกข้อมูลได้ และยังไม่รู้เวลารอยาจริง
+- ยังไม่ทราบรายการคอลัมน์จริง และเวลารอยาจริง
 - ระบบเป็นผู้ช่วยเฝ้าระวัง การตัดสินใจเป็นของเภสัชกร (Liu, 2026; Knight, 2022)
