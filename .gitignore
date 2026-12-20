@@ -3,6 +3,7 @@
 *.tmp
 ~WRL*.tmp
 .$*.bkp
+.$*.dtmp
 
 # ไฟล์ตั้งค่าเฉพาะเครื่องของ Claude Code
 .claude/settings.local.json
