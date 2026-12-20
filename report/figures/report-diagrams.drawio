@@ -1,0 +1,413 @@
+<mxfile>
+  <diagram name="Fig 3.1 System Architecture" id="fig3-1">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="s0" value="0. แหล่งข้อมูลต้นทาง (Data Sources)" style="swimlane;startSize=28;whiteSpace=wrap;html=1;rounded=0;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="90" y="20" width="540" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_hosp" value="&lt;b&gt;ข้อมูลโรงพยาบาล (Hospital Data)&lt;/b&gt;&lt;br&gt;CSV/Excel โครงสร้าง บ.ย.ส. 2" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s0">
+          <mxGeometry x="20" y="38" width="230" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_syn" value="&lt;b&gt;ข้อมูลจำลอง (Synthetic Generator)&lt;/b&gt;&lt;br&gt;104 สัปดาห์ · 4 กลุ่ม ADI–CV² + ฉีดผิดปกติ" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s0">
+          <mxGeometry x="290" y="38" width="230" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="1. ชั้นเตรียมข้อมูล (Prep Pipeline — 5 โมดูล)" style="swimlane;startSize=28;whiteSpace=wrap;html=1;rounded=0;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="90" y="162" width="540" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="p11" value="&lt;b&gt;1.1 Weekly Agg&lt;/b&gt;&lt;br&gt;รวมรายสัปดาห์ + ตัดคืนยา" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s1">
+          <mxGeometry x="15" y="38" width="160" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="p12" value="&lt;b&gt;1.2 Stockout Filter&lt;/b&gt;&lt;br&gt;กรองสัปดาห์ยาขาดคลัง" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s1">
+          <mxGeometry x="190" y="38" width="160" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="p13" value="&lt;b&gt;1.3 ADI–CV² Router&lt;/b&gt;&lt;br&gt;จำแนก 4 กลุ่ม (SES/TSB)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s1">
+          <mxGeometry x="365" y="38" width="160" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="p15" value="&lt;b&gt;1.5 Rolling Origin&lt;/b&gt;&lt;br&gt;แบ่งเวลา Train / Cal / Test" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s1">
+          <mxGeometry x="85" y="98" width="175" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="p14" value="&lt;b&gt;1.4 SHOS Features&lt;/b&gt;&lt;br&gt;สร้างคุณลักษณะ SHOS + Lag" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s1">
+          <mxGeometry x="305" y="98" width="180" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="ep1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s1" source="p11" target="p12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ep2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s1" source="p12" target="p13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ep3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.78;entryY=0;entryPerimeter=0;" edge="1" parent="s1" source="p13" target="p14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ep4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s1" source="p14" target="p15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="2. ชั้นแบบจำลองและแจ้งเตือน (Model &amp; Alert)" style="swimlane;startSize=28;whiteSpace=wrap;html=1;rounded=0;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="90" y="356" width="330" height="226" as="geometry"/>
+        </mxCell>
+        <mxCell id="m21" value="&lt;b&gt;2.1 SES / TSB&lt;/b&gt;&lt;br&gt;แนวทางที่ 1&lt;br&gt;(ฐานมาตรฐาน)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s2">
+          <mxGeometry x="10" y="40" width="96" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="m22" value="&lt;b&gt;2.2 GA+SES/TSB&lt;/b&gt;&lt;br&gt;แนวทางที่ 2&lt;br&gt;(SPEC / Ens.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s2">
+          <mxGeometry x="117" y="40" width="96" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="m23" value="&lt;b&gt;2.3 GA เดี่ยว&lt;/b&gt;&lt;br&gt;แนวทางที่ 3&lt;br&gt;(SHOS + ถดถอย)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s2">
+          <mxGeometry x="224" y="40" width="96" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="m24" value="&lt;b&gt;2.4 Conformal Alert (90% / 95%)&lt;/b&gt;&lt;br&gt;ขอบบนคอนฟอร์มัลด้านเดียว + แจ้งเตือน 2 ระดับ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontStyle=1;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s2">
+          <mxGeometry x="20" y="142" width="290" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="em1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.16;entryY=0;entryPerimeter=0;" edge="1" parent="s2" source="m21" target="m24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="em2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="s2" source="m22" target="m24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="em3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.84;entryY=0;entryPerimeter=0;" edge="1" parent="s2" source="m23" target="m24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="3. ชั้นประเมินผล (Evaluation)" style="swimlane;startSize=28;whiteSpace=wrap;html=1;rounded=0;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="440" y="356" width="190" height="226" as="geometry"/>
+        </mxCell>
+        <mxCell id="ev31" value="&lt;b&gt;3.1 Benchmark Models&lt;/b&gt;&lt;br&gt;คู่เทียบ 6 วิธี + ขอบบน 2 วิธี" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s3">
+          <mxGeometry x="10" y="40" width="170" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="ev32" value="&lt;b&gt;3.2 Eval &amp;amp; Stat Audit&lt;/b&gt;&lt;br&gt;11 ตัวชี้วัดแยก 4 กลุ่ม&lt;br&gt;+ Paired Wilcoxon–Holm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s3">
+          <mxGeometry x="10" y="142" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="eev1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s3" source="ev31" target="ev32">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="4. โปรแกรมใช้งานแบบออฟไลน์ภายในเครื่อง (Offline Local App)" style="swimlane;startSize=28;whiteSpace=wrap;html=1;rounded=0;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="90" y="624" width="540" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="a41" value="&lt;b&gt;4.1 PDPA Filter&lt;/b&gt;&lt;br&gt;บัญชีอนุญาต 8 คอลัมน์&lt;br&gt;ตัดข้อมูลส่วนบุคคล" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s4">
+          <mxGeometry x="15" y="42" width="118" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="a42" value="&lt;b&gt;4.2 Dashboard&lt;/b&gt;&lt;br&gt;Streamlit ออฟไลน์&lt;br&gt;(localhost)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s4">
+          <mxGeometry x="150" y="42" width="118" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="a43" value="&lt;b&gt;4.3 กราฟและเตือน&lt;/b&gt;&lt;br&gt;เตือน 2 ระดับ +&lt;br&gt;ปุ่ม Feedback" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontStyle=1;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s4">
+          <mxGeometry x="285" y="42" width="118" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="a44" value="&lt;b&gt;4.4 CSV Export&lt;/b&gt;&lt;br&gt;สรุปเตือน +&lt;br&gt;ร่าง ร.ย.ส. 2" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="s4">
+          <mxGeometry x="420" y="42" width="108" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s4" source="a41" target="a42">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s4" source="a42" target="a43">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="s4" source="a43" target="a44">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="doc" value="แพทย์ที่ปรึกษาร่วม (ผู้ใช้งานแบบออฟไลน์)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=18;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="230" y="804" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex1" value="ข้อมูลจำลอง" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="d_syn" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex2" value="แฟ้มดิบ บ.ย.ส. 2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.72;entryPerimeter=0;verticalAlign=bottom;" edge="1" parent="1" source="d_hosp" target="a41">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="24" y="86"/>
+              <mxPoint x="24" y="722"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ex3" value="ข้อมูลสะอาด" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0;exitY=0.28;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;verticalAlign=top;" edge="1" parent="1" source="a41" target="p11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="62" y="688"/>
+              <mxPoint x="62" y="222"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ex4" value="ชุดฝึก / ทดสอบ (SHOS)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.31;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex5" value="ชุดฝึก / ทดสอบเดียวกัน" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.82;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="s1" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="m24" target="ev32">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex7" value="ค่าพยากรณ์ + ขอบบน 90%/95%" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.31;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="s2" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex8" value="ใช้งาน / Feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.27;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="doc" target="a42">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex9" value="สรุปเตือน + ร่าง ร.ย.ส. 2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="a44" target="doc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="564" y="827"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Fig 3.2 Prep and Forecast" id="fig3-2">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="f2_start" value="เริ่มต้น" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_in" value="&lt;b&gt;ข้อมูลรายการจ่ายยา&lt;/b&gt;&lt;br&gt;(ข้อมูลจำลอง หรือข้อมูลหลัง PDPA Filter)" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="140" y="80" width="300" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_agg" value="&lt;b&gt;1.1 รวมยอดใช้สุทธิรายสัปดาห์ (Weekly Agg)&lt;/b&gt;&lt;br&gt;หักคืนยา · รวม ISO Week · เติมศูนย์และ Forward-Fill คงเหลือ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="110" y="155" width="360" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_d1" value="มีคอลัมน์ยอดคงเหลือ&lt;br&gt;หรือไม่?" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="180" y="225" width="220" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_stk" value="&lt;b&gt;1.2 กรองสัปดาห์ยาขาดคลัง (Stockout Filter)&lt;/b&gt;&lt;br&gt;ตัดศูนย์เทียม (คงเหลือ = 0) ทั้งชุดฝึกและชุดทดสอบ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="60" y="338" width="310" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_fb1" value="&lt;b&gt;แผนสำรองระดับที่ 1&lt;/b&gt;&lt;br&gt;ข้ามการกรองและ&lt;br&gt;แสดงคำเตือนบนหน้าจอ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="415" y="333" width="155" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_adi" value="&lt;b&gt;1.3 คำนวณค่า ADI และ CV²&lt;/b&gt;&lt;br&gt;(คำนวณเฉพาะบนหน้าต่างข้อมูลฝึกเพื่อป้องกัน Data Leakage)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="110" y="420" width="360" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_d2" value="ADI &amp;lt; 1.32&lt;br&gt;หรือไม่?" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="200" y="490" width="180" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_ses" value="&lt;b&gt;กลุ่ม Smooth / Erratic&lt;/b&gt;&lt;br&gt;กำหนดแบบจำลองฐาน: SES" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="30" y="580" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_tsb" value="&lt;b&gt;กลุ่ม Intermittent / Lumpy&lt;/b&gt;&lt;br&gt;กำหนดแบบจำลองฐาน: TSB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="320" y="580" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_shos" value="&lt;b&gt;1.4 สร้างคุณลักษณะ SHOS (Causal) + Lag และ Recency&lt;/b&gt;&lt;br&gt;ตัดช่วงเริ่มต้น (Burn-in) 8 สัปดาห์แรกเฉพาะสาย GA และ ML" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="100" y="655" width="380" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_roll" value="&lt;b&gt;1.5 แบ่งชุดเวลาแบบ Rolling Origin (Expanding Window)&lt;/b&gt;&lt;br&gt;52 สัปดาห์ฝึก · 16–20 ปรับเทียบ · 32–36 ทดสอบ (หรือ 60/20/20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="100" y="728" width="380" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_tracks" value="&lt;b&gt;แบบจำลองหลัก 3 แนวทาง&lt;/b&gt;&lt;br&gt;SES/TSB · GA+SES/TSB · GA เดี่ยว&lt;br&gt;(Multi-seed 5–10 รอบ)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="20" y="806" width="255" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_bench" value="&lt;b&gt;คู่เทียบมาตรฐาน 6 วิธี&lt;/b&gt;&lt;br&gt;Naïve · Croston · IMAPA · Simple Avg&lt;br&gt;Linear Regression · LightGBM-Tweedie" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="305" y="806" width="255" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_conf" value="&lt;b&gt;Conformal Alert ด้านเดียว (90% / 95%)&lt;/b&gt;&lt;br&gt;ปรับควอนไทล์ออนไลน์ + ตรึงขอบบนเมื่อเตือน" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontStyle=1;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="20" y="898" width="255" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_eval" value="&lt;b&gt;ประเมินผล 11 ตัวชี้วัดแยก 4 กลุ่ม&lt;/b&gt;&lt;br&gt;+ ทดสอบนัยสำคัญ Wilcoxon–Holm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="305" y="898" width="255" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2_end" value="สิ้นสุด" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="200" y="982" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_start" target="f2_in">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_in" target="f2_agg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_agg" target="f2_d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_4" value="ใช่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.74;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_d1" target="f2_stk">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_5" value="ไม่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_d1" target="f2_fb1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="492" y="262"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.74;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_stk" target="f2_adi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.85;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_fb1" target="f2_adi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="492" y="406"/>
+              <mxPoint x="416" y="406"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_adi" target="f2_d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_9" value="ใช่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_d2" target="f2_ses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="145" y="524"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_10" value="ไม่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_d2" target="f2_tsb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="435" y="524"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.25;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_ses" target="f2_shos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="145" y="642"/>
+              <mxPoint x="195" y="642"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_tsb" target="f2_shos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="435" y="642"/>
+              <mxPoint x="385" y="642"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_shos" target="f2_roll">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.25;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_roll" target="f2_tracks">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="792"/>
+              <mxPoint x="147" y="792"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.75;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_roll" target="f2_bench">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="792"/>
+              <mxPoint x="432" y="792"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_tracks" target="f2_conf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f2_bench" target="f2_eval">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="f2_conf" target="f2_eval">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef2_19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.25;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_conf" target="f2_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="147" y="968"/>
+              <mxPoint x="245" y="968"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef2_20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f2_eval" target="f2_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="968"/>
+              <mxPoint x="335" y="968"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Fig 3.3 Offline Dashboard PDPA" id="fig3-3">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="f3_start" value="เริ่มต้น (รันโปรแกรมแบบออฟไลน์ในเครื่อง)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="145" y="20" width="290" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_in" value="&lt;b&gt;แพทย์ที่ปรึกษาร่วมนำเข้าแฟ้ม CSV / Excel&lt;/b&gt;&lt;br&gt;(โครงสร้างบัญชี บ.ย.ส. 2/ว.จ. 2–จ1 · รหัส UTF-8 / TIS-620)" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="105" y="80" width="370" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_pdpa" value="&lt;b&gt;4.1 ตัวกรอง PDPA แบบบัญชีอนุญาต (Allowlist 8 คอลัมน์)&lt;/b&gt;&lt;br&gt;ลบชื่อ เลขบัตร ปชช. HN ผู้เบิก–คืน และตรวจเลข 13 หลักในหน่วยความจำ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontStyle=1;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="80" y="158" width="420" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_core" value="&lt;b&gt;4.2 ประมวลผลแกนพยากรณ์และขอบบน Conformal (90% / 95%)&lt;/b&gt;&lt;br&gt;รัน Weekly Agg · Stockout Filter · แบบจำลองที่เลือก · Conformal Alert" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="80" y="252" width="420" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_d1" value="ยอดใช้ &amp;gt; ขอบบน 95%&lt;br&gt;หรือเกิน 90% ≥ 2 สัปดาห์ติดกัน?" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="65" y="326" width="260" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_red" value="&lt;b&gt;ระดับวิกฤต (สีแดง)&lt;/b&gt;&lt;br&gt;แจ้งเตือนเร่งด่วน +&lt;br&gt;ตรึงขอบบนชั่วคราว" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontStyle=1;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="385" y="335" width="175" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_d2" value="ยอดใช้ &amp;gt; ขอบบน 90%&lt;br&gt;หรือไม่?" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="95" y="436" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_yel" value="&lt;b&gt;ระดับเฝ้าระวัง (สีเหลือง)&lt;/b&gt;&lt;br&gt;แสดงแถบเฝ้าระวังและเหตุผล" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="385" y="444" width="175" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_grn" value="&lt;b&gt;สถานะปกติ (สีเขียว)&lt;/b&gt;&lt;br&gt;ไม่พบยอดใช้เกินช่วงปกติ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="105" y="540" width="180" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_ui" value="&lt;b&gt;4.3 แสดงกราฟโต้ตอบ การ์ดเหตุผลภาษาไทย และปุ่ม Feedback 1 คลิก&lt;/b&gt;&lt;br&gt;(“ปกติตามกรณีผู้ป่วย” · “ควรตรวจสอบ” · “ยาขาดคลัง”)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="70" y="616" width="440" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_exp" value="&lt;b&gt;4.4 ตรวจซ้ำไร้ข้อมูลส่วนบุคคลและส่งออก CSV (UTF-8-SIG)&lt;/b&gt;&lt;br&gt;alert_summary.csv + ร่างรายงาน ร.ย.ส. 2 (draft_rys2_monthly.csv)" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=17;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="80" y="694" width="420" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_clr" value="ล้างแคชในหน่วยความจำทันทีเมื่อปิดโปรแกรม (ไม่บันทึกแฟ้มดิบลงดิสก์)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=18;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="95" y="774" width="390" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3_end" value="สิ้นสุด" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=19;fontFamily=TH SarabunPSK;" vertex="1" parent="1">
+          <mxGeometry x="200" y="842" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_start" target="f3_in">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_in" target="f3_pdpa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_3" value="ข้อมูลสะอาด" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_pdpa" target="f3_core">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.27;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f3_core" target="f3_d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_5" value="ใช่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="f3_d1" target="f3_red">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_6" value="ไม่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_d1" target="f3_d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_7" value="ใช่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="f3_d2" target="f3_yel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_8" value="ไม่" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_d2" target="f3_grn">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.28;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f3_grn" target="f3_ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.91;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="f3_yel" target="f3_ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="f3_red" target="f3_ui">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="572" y="367"/>
+              <mxPoint x="572" y="643"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ef3_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_ui" target="f3_exp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_exp" target="f3_clr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef3_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=TH SarabunPSK;" edge="1" parent="1" source="f3_clr" target="f3_end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
