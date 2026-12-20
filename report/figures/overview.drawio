@@ -1,0 +1,534 @@
+<mxfile host="Electron" pages="2">
+  <diagram name="ภาพรวมโครงงาน" id="overview">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="data" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontFamily=TH SarabunPSK;fontSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="&lt;b&gt;ข้อมูลการใช้ยา&lt;/b&gt;&lt;br&gt;(พัฒนา: ข้อมูลจำลอง / ทดสอบ: ข้อมูลจริง)" vertex="1">
+          <mxGeometry x="20" y="20" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="prep" parent="1" style="swimlane;startSize=30;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;swimlaneFillColor=#ffffff;" value="ขั้นเตรียมข้อมูล" vertex="1">
+          <mxGeometry x="20" y="120" width="320" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="prep" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="1. รวมเป็นรายสัปดาห์และเติมศูนย์" vertex="1">
+          <mxGeometry x="20" y="40" width="280" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="prep" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="2. แยกสัปดาห์ที่ยาหมดคลัง" vertex="1">
+          <mxGeometry x="20" y="90" width="280" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="prep" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="3. จัดกลุ่มยาตามรูปแบบการใช้ (ADI–CV²)" vertex="1">
+          <mxGeometry x="20" y="140" width="280" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="prep" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="4. แบ่งข้อมูลตามเวลา (rolling origin)" vertex="1">
+          <mxGeometry x="20" y="190" width="280" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="prep" source="p1" target="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="prep" source="p2" target="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="prep" source="p3" target="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_stage" parent="1" style="swimlane;startSize=30;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;swimlaneFillColor=#ffffff;" value="ขั้นพยากรณ์ (วิธีหลักตามกลุ่มยา)" vertex="1">
+          <mxGeometry x="20" y="386" width="320" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="fc_stage" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="กลุ่มของยา" vertex="1">
+          <mxGeometry x="90" y="40" width="140" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ses" parent="fc_stage" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="&lt;b&gt;SES&lt;/b&gt;&lt;br&gt;(ใช้สม่ำเสมอ)" vertex="1">
+          <mxGeometry x="15" y="148" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tsb" parent="fc_stage" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="&lt;b&gt;TSB&lt;/b&gt;&lt;br&gt;(ใช้เป็นช่วง ๆ)" vertex="1">
+          <mxGeometry x="175" y="148" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="fc_stage" source="d1" target="ses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;labelBackgroundColor=#ffffff;" value="Smooth / Erratic">
+          <mxGeometry x="0.25" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="fc_stage" source="d1" target="tsb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;labelBackgroundColor=#ffffff;" value="Intermittent / Lumpy">
+          <mxGeometry x="0.25" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="&lt;b&gt;ค่าพยากรณ์ล่วงหน้า 1 สัปดาห์&lt;/b&gt;&lt;br&gt;+ ขอบบนช่วงปกติ (ควอนไทล์ 90%)" vertex="1">
+          <mxGeometry x="20" y="640" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="ใช้จริง &amp;gt; ขอบบน" vertex="1">
+          <mxGeometry x="100" y="730" width="160" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alert" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;" value="แจ้งเตือนสัปดาห์นั้น" vertex="1">
+          <mxGeometry x="20" y="842" width="320" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ph" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="&lt;b&gt;เภสัชกรตรวจและตัดสินใจ&lt;/b&gt;&lt;br&gt;(โปรแกรมไม่ประเมินความเหมาะสมของการสั่งยา)" vertex="1">
+          <mxGeometry x="20" y="920" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="doc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontColor=#000000;" value="&lt;b&gt;แพทย์ที่ปรึกษาร่วม&lt;/b&gt;&lt;br&gt;รันกับข้อมูลจริงเอง" vertex="1">
+          <mxGeometry x="395" y="25" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;" value="&lt;b&gt;วิธีเปรียบเทียบ&lt;/b&gt;&lt;br&gt;Naïve, Croston, IMAPA,&lt;br&gt;Linear Regression, LightGBM" vertex="1">
+          <mxGeometry x="395" y="451" width="190" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;spacingRight=6;fontFamily=TH SarabunPSK;fontSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;fontColor=#000000;" value="&lt;b&gt;การวัดผล&lt;/b&gt;&lt;br&gt;• พยากรณ์: MASE, wMAPE,&lt;br&gt;&amp;nbsp;&amp;nbsp;RMSSE, bias&lt;br&gt;• ขอบบน: coverage, pinball loss&lt;br&gt;• แจ้งเตือน: recall, precision" vertex="1">
+          <mxGeometry x="385" y="604" width="200" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="none" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=19;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;" value="ไม่แจ้งเตือน" vertex="1">
+          <mxGeometry x="395" y="742" width="140" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="data" target="prep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="prep" target="fc_stage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="ses" target="fc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.25;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="tsb" target="fc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="fc" target="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="d2" target="alert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=18;fontColor=#000000;labelBackgroundColor=#ffffff;" value="ใช่">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="d2" target="none" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=18;fontColor=#000000;labelBackgroundColor=#ffffff;" value="ไม่">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="alert" target="ph" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="cmp" target="fc_stage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;labelBackgroundColor=#ffffff;" value="เทียบผล">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="fc" target="ev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.54;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="doc" target="data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;labelBackgroundColor=#ffffff;" value="ข้อมูลจริง">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="ph" target="doc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;labelBackgroundColor=#ffffff;" value="ผลตอบกลับ">
+          <mxGeometry x="0.45" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="950" />
+              <mxPoint x="605" y="55" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ปัญหาและขอบเขต" id="plan-overview">
+    <mxGraphModel dx="1896" dy="1567" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="prob" parent="1" style="swimlane;startSize=28;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;swimlaneFillColor=#ffffff;" value="ประเด็นที่ 1: ปัญหาที่พบ (รพ.ชุมชน)" vertex="1">
+          <mxGeometry height="130" width="340" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="prob_t" parent="prob" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;whiteSpace=wrap;" value="1. ยาเสพติดประเภท 2 ใช้น้อย ไม่สม่ำเสมอ (มีศูนย์มาก)&lt;br&gt;2. ไม่ทราบปริมาณการใช้ล่วงหน้าในสัปดาห์ถัดไป&lt;br&gt;3. เคยเกิดยาหมด/ยาหาย โดยมักทราบช้า&lt;br&gt;4. ไม่มีสัญญาณเตือนเมื่อปริมาณใช้สูงผิดปกติ" vertex="1">
+          <mxGeometry height="102" width="340" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="gap" parent="1" style="swimlane;startSize=28;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;swimlaneFillColor=#ffffff;" value="ประเด็นที่ 2: ช่องว่างจากงานเดิม" vertex="1">
+          <mxGeometry height="130" width="280" x="410" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="gap_t" parent="gap" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;whiteSpace=wrap;" value="• งานไทยส่วนใหญ่เน้นยาใช้สม่ำเสมอ / ใช้ MAPE&lt;br&gt;• งาน ML ใหญ่ต้องใช้หลายร้อยยา (ข้อมูลเราเล็ก)&lt;br&gt;• งานพยากรณ์เดิมไม่ต่อไปถึงการแจ้งเตือน&lt;br&gt;• งานจับทุจริตเดิมต้องมีป้ายคำตอบและข้อมูลล้านแถว" vertex="1">
+          <mxGeometry height="102" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="outscope" parent="1" style="swimlane;startSize=28;html=1;rounded=0;dashed=1;dashPattern=6 4;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;swimlaneFillColor=#ffffff;" value="ขอบเขตที่ไม่ทำ (Out-of-Scope)" vertex="1">
+          <mxGeometry height="130" width="260" x="740" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="outscope_t" parent="outscope" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;whiteSpace=wrap;" value="• ไม่ใช้ข้อมูลผู้ป่วย / HN (PDPA)&lt;br&gt;• ไม่ประเมินความเหมาะสมทางการแพทย์&lt;br&gt;• ไม่จับยาหายรายหลอด (ดูยอดรวมสัปดาห์)&lt;br&gt;• ไม่ทำเว็บแอป 3 ชั้น / รายงาน อย. / GA" vertex="1">
+          <mxGeometry height="102" width="260" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="data_in" parent="1" style="swimlane;startSize=30;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.6;fontColor=#000000;swimlaneFillColor=#ffffff;" value="1. ข้อมูลนำเข้า (ตัวอย่างตารางตามโครงสร้างจริง)" vertex="1">
+          <mxGeometry height="220" width="340" x="20" y="214" as="geometry">
+            <mxRectangle height="40" width="300" x="20" y="214" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="th1" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="วันที่" vertex="1">
+          <mxGeometry height="28" width="60" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="th2" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="ยา (ล็อต)" vertex="1">
+          <mxGeometry height="28" width="96" x="70" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="th3" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="รายการ" vertex="1">
+          <mxGeometry height="28" width="48" x="166" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="th4" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จำนวน" vertex="1">
+          <mxGeometry height="28" width="44" x="214" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="th5" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="คงเหลือ" vertex="1">
+          <mxGeometry height="28" width="72" x="258" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="r1c1" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="06/01/68" vertex="1">
+          <mxGeometry height="28" width="60" x="10" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="r1c2" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="Morphine (L01)" vertex="1">
+          <mxGeometry height="28" width="96" x="70" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="r1c3" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จ่าย" vertex="1">
+          <mxGeometry height="28" width="48" x="166" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="r1c4" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="2" vertex="1">
+          <mxGeometry height="28" width="44" x="214" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="r1c5" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="48" vertex="1">
+          <mxGeometry height="28" width="72" x="258" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="r2c1" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="18/02/68" vertex="1">
+          <mxGeometry height="28" width="60" x="10" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="r2c2" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="Morphine (L01)" vertex="1">
+          <mxGeometry height="28" width="96" x="70" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="r2c3" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="รับเข้า" vertex="1">
+          <mxGeometry height="28" width="48" x="166" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="r2c4" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="20" vertex="1">
+          <mxGeometry height="28" width="44" x="214" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="r2c5" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="64" vertex="1">
+          <mxGeometry height="28" width="72" x="258" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="r3c1" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="22/04/68" vertex="1">
+          <mxGeometry height="28" width="60" x="10" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="r3c2" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="Morphine (L01)" vertex="1">
+          <mxGeometry height="28" width="96" x="70" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="r3c3" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จ่าย" vertex="1">
+          <mxGeometry height="28" width="48" x="166" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="r3c4" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="4" vertex="1">
+          <mxGeometry height="28" width="44" x="214" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="r3c5" parent="data_in" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="0 (หมด)" vertex="1">
+          <mxGeometry height="28" width="72" x="258" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note" parent="data_in" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#000000;whiteSpace=wrap;" value="• ข้อมูลจำลองสำหรับพัฒนา (ตัด HN / ผู้เบิก / ผู้คืน ออก)&lt;br&gt;• คงเหลือ = 0 ใช้แยกสัปดาห์ยาหมด (ศูนย์เทียม)" vertex="1">
+          <mxGeometry height="54" width="340" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="algo" parent="1" style="swimlane;startSize=30;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;swimlaneFillColor=#ffffff;" value="2. อัลกอริทึม (พยากรณ์ + แจ้งเตือน)" vertex="1">
+          <mxGeometry height="220" width="280" x="410" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_t" parent="algo" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;whiteSpace=wrap;" value="&lt;b&gt;เตรียมข้อมูล:&lt;/b&gt;&lt;br&gt;รวมรายสัปดาห์ · แยกยาหมด · จัดกลุ่ม ADI–CV²&lt;br&gt;&lt;br&gt;&lt;b&gt;พยากรณ์ล่วงหน้า 1 สัปดาห์ (วิธีหลัก):&lt;/b&gt;&lt;br&gt;SES (ใช้สม่ำเสมอ) / TSB (ใช้เป็นช่วง ๆ)&lt;br&gt;&lt;b&gt;คู่เทียบ:&lt;/b&gt; Naïve, Croston, IMAPA, LR, LightGBM&lt;br&gt;&lt;br&gt;&lt;b&gt;แจ้งเตือน:&lt;/b&gt; ขอบบนควอนไทล์ 90% (เทียบ ±1.96σ, mean+kσ)" vertex="1">
+          <mxGeometry height="184" width="280" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_b" parent="1" style="swimlane;startSize=30;html=1;rounded=0;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.6;fontColor=#000000;swimlaneFillColor=#ffffff;" value="3. การแสดงผล (แบบ B: โปรแกรมโลคัล)" vertex="1">
+          <mxGeometry height="220" width="260" x="740" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_b_t" parent="ui_b" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#000000;whiteSpace=wrap;" value="• โปรแกรมหน้าจอใช้ง่าย รันออฟไลน์ในเครื่อง&lt;br&gt;• กดเลือกไฟล์ CSV → กดรันวิเคราะห์&lt;br&gt;• แสดงกราฟ ยอดจริง vs พยากรณ์ + ขอบบน&lt;br&gt;• แสดงตารางสัปดาห์ที่เตือน + ปุ่มส่งออก CSV" vertex="1">
+          <mxGeometry height="122" width="260" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_b_user" parent="ui_b" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="เภสัชกรตรวจตัดสินใจ / แพทย์รันทดสอบข้อมูลจริง" vertex="1">
+          <mxGeometry height="42" width="240" x="10" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="fallback" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;spacingRight=8;dashed=1;dashPattern=6 4;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="&lt;b&gt;ประเด็นที่ 4: ข้อมูลจริง &amp;amp; แผนสำรอง&lt;/b&gt;&lt;br&gt;• ให้แพทย์รันกับข้อมูลจริงเองแล้วส่งผลสรุปกลับ&lt;br&gt;• แผนสำรอง: หากขอข้อมูลจริงไม่ได้ → ยืนยันบนข้อมูลจำลอง" vertex="1">
+          <mxGeometry height="90" width="340" x="20" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="eval" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;spacingRight=8;dashed=1;dashPattern=6 4;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="&lt;b&gt;ประเด็นที่ 5: การวัดผล &amp;amp; เกณฑ์สำเร็จ&lt;/b&gt;&lt;br&gt;• พยากรณ์: MASE (&amp;lt;1), wMAPE, RMSSE, bias&lt;br&gt;• ขอบบน/เตือน: coverage (~90%), pinball, recall, precision" vertex="1">
+          <mxGeometry height="90" width="280" x="410" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="tools" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;spacingRight=8;dashed=1;dashPattern=6 4;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="&lt;b&gt;ประเด็นที่ 6–7: เครื่องมือ &amp;amp; อ้างอิง&lt;/b&gt;&lt;br&gt;• Python + Streamlit (รันออฟไลน์บนเครื่องผู้ใช้)&lt;br&gt;• อ้างอิง ≥ 15 แหล่งตีพิมพ์ (รอค้นเติมกฎ อย./ต้นฉบับ)" vertex="1">
+          <mxGeometry height="90" width="260" x="740" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="pe1" edge="1" parent="1" source="data_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.6;" target="algo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" edge="1" parent="1" source="algo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.6;" target="ui_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe3" edge="1" parent="1" source="prob" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.1;" target="gap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe4" edge="1" parent="1" source="prob" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.1;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#000000;labelBackgroundColor=#ffffff;" target="data_in" value="ข้อ 1: ข้อมูลมีศูนย์มาก">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe5" edge="1" parent="1" source="gap" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.1;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#000000;labelBackgroundColor=#ffffff;" target="algo" value="แก้ข้อ 2, 4 / บรรเทาข้อ 3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe6" edge="1" parent="1" source="outscope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#000000;labelBackgroundColor=#ffffff;" target="ui_b" value="กรอบไม่ทำเพิ่ม">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe7" edge="1" parent="1" source="fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;" target="data_in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe8" edge="1" parent="1" source="algo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe9" edge="1" parent="1" source="tools" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1;" target="ui_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_in_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.4;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fontColor=#0f172a;spacingTop=8;" value="ข้อมูลนำเข้า (CSV)" vertex="1">
+          <mxGeometry height="215" width="360" x="20" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_in_icon" parent="sd_in_box" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTEwIDRoMjBsMTAgMTB2MzBIMTB6IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTMwIDR2MTBoMTAiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxNSIgeT0iMjAiIHdpZHRoPSIxOCIgaGVpZ2h0PSI2IiBmaWxsPSIjZTJlOGYwIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHJlY3QgeD0iMTUiIHk9IjIwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE1IiB5MT0iMjYiIHgyPSIzMyIgeTI9IjI2IiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMS44Ii8+PGxpbmUgeDE9IjE1IiB5MT0iMzIiIHgyPSIzMyIgeTI9IjMyIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGxpbmUgeDE9IjIxIiB5MT0iMjAiIHgyPSIyMSIgeTI9IjM4IiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGxpbmUgeDE9IjI3IiB5MT0iMjAiIHgyPSIyNyIgeTI9IjM4IiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+;" value="" vertex="1">
+          <mxGeometry height="38" width="38" x="108" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_in_sub" parent="sd_in_box" style="text;html=1;align=left;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=19;fontColor=#1e293b;" value="ตารางข้อมูลยา" vertex="1">
+          <mxGeometry height="30" width="110" x="152" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_th1" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="วันที่" vertex="1">
+          <mxGeometry height="26" width="68" x="20" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_th2" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="ชื่อยา" vertex="1">
+          <mxGeometry height="26" width="82" x="88" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_th3" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="รายการ" vertex="1">
+          <mxGeometry height="26" width="56" x="170" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_th4" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จำนวน" vertex="1">
+          <mxGeometry height="26" width="52" x="226" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_th5" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="คงเหลือ" vertex="1">
+          <mxGeometry height="26" width="62" x="278" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r1c1" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="06/01/68" vertex="1">
+          <mxGeometry height="26" width="68" x="20" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r1c2" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="Morphine" vertex="1">
+          <mxGeometry height="26" width="82" x="88" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r1c3" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จ่าย" vertex="1">
+          <mxGeometry height="26" width="56" x="170" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r1c4" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="2" vertex="1">
+          <mxGeometry height="26" width="52" x="226" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r1c5" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="48" vertex="1">
+          <mxGeometry height="26" width="62" x="278" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r2c1" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="06/01/68" vertex="1">
+          <mxGeometry height="26" width="68" x="20" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r2c2" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="Pethidine" vertex="1">
+          <mxGeometry height="26" width="82" x="88" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r2c3" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จ่าย" vertex="1">
+          <mxGeometry height="26" width="56" x="170" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r2c4" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="1" vertex="1">
+          <mxGeometry height="26" width="52" x="226" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r2c5" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="19" vertex="1">
+          <mxGeometry height="26" width="62" x="278" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r3c1" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="22/04/68" vertex="1">
+          <mxGeometry height="26" width="68" x="20" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r3c2" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="Morphine" vertex="1">
+          <mxGeometry height="26" width="82" x="88" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r3c3" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="จ่าย" vertex="1">
+          <mxGeometry height="26" width="56" x="170" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r3c4" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="4" vertex="1">
+          <mxGeometry height="26" width="52" x="226" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_r3c5" parent="sd_in_box" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=15;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;" value="0" vertex="1">
+          <mxGeometry height="26" width="62" x="278" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_prep_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.4;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fontColor=#0f172a;spacingTop=8;" value="เตรียมข้อมูล" vertex="1">
+          <mxGeometry height="215" width="190" x="430" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_prep_icon" parent="sd_prep_box" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTYgMTBoMzZMMjggMjZ2MTJsLTgtNHYtOHoiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="77" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_p1" parent="sd_prep_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1;fontColor=#0f172a;" value="1. รวมรายสัปดาห์ + เติมศูนย์" vertex="1">
+          <mxGeometry height="26" width="160" x="15" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_p2" parent="sd_prep_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1;fontColor=#0f172a;" value="2. แยกสัปดาห์ยาหมด" vertex="1">
+          <mxGeometry height="26" width="160" x="15" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_p3" parent="sd_prep_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1;fontColor=#0f172a;" value="3. จัดกลุ่ม ADI–CV²" vertex="1">
+          <mxGeometry height="26" width="160" x="15" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_p4" parent="sd_prep_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1;fontColor=#0f172a;" value="4. แบ่งเวลา (Rolling Origin)" vertex="1">
+          <mxGeometry height="26" width="160" x="15" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_fc_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.4;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fontColor=#0f172a;spacingTop=8;" value="พยากรณ์ (1 สัปดาห์)" vertex="1">
+          <mxGeometry height="215" width="190" x="670" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ses_card" parent="sd_fc_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="68" width="160" x="15" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ses_icon" parent="sd_ses_card" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBvbHlsaW5lIHBvaW50cz0iOCwzNiA4LDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4LDM2IDQwLDM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTIsMjggUTIwLDI2IDI2LDIwIFQzOCwxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIyOCIgcj0iMi41IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iMjYiIGN5PSIyMCIgcj0iMi41IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iMzgiIGN5PSIxNiIgcj0iMi41IiBmaWxsPSIjMWUyOTNiIi8+PC9zdmc+;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="10" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ses_lbl" parent="sd_ses_card" style="text;html=1;align=left;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=18;fontColor=#0f172a;" value="&lt;b&gt;SES&lt;/b&gt;&lt;br&gt;ใช้สม่ำเสมอ" vertex="1">
+          <mxGeometry height="48" width="96" x="58" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_tsb_card" parent="sd_fc_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="68" width="160" x="15" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_tsb_icon" parent="sd_tsb_card" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBvbHlsaW5lIHBvaW50cz0iOCwzNiA4LDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4LDM2IDQwLDM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxMyIgeT0iMjQiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiBmaWxsPSIjZTJlOGYwIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMzQiIHI9IjIiIGZpbGw9IiMxZTI5M2IiLz48cmVjdCB4PSIyOCIgeT0iMTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjM3IiBjeT0iMzQiIHI9IjIiIGZpbGw9IiMxZTI5M2IiLz48L3N2Zz4=;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="10" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_tsb_lbl" parent="sd_tsb_card" style="text;html=1;align=left;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=18;fontColor=#0f172a;" value="&lt;b&gt;TSB&lt;/b&gt;&lt;br&gt;ใช้เป็นช่วง ๆ" vertex="1">
+          <mxGeometry height="48" width="96" x="58" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_alert_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.4;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fontColor=#0f172a;spacingTop=8;" value="แจ้งเตือน" vertex="1">
+          <mxGeometry height="215" width="180" x="910" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_bell_icon" parent="sd_alert_box" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDhhMTAgMTAgMCAwIDAtMTAgMTB2MTBsLTQgNHYyaDI4di0ybC00LTRWMThhMTAgMTAgMCAwIDAtMTAtMTB6IiBmaWxsPSIjZTJlOGYwIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIwIDM0YTQgNCAwIDAgMCA4IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIyNCIgeTE9IjQiIHgyPSIyNCIgeTI9IjgiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="65" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_alert_rule" parent="sd_alert_box" style="text;html=1;align=center;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=18;fontColor=#0f172a;" value="&lt;b&gt;ใช้จริง &amp;gt; ขอบบน&lt;/b&gt;&lt;br&gt;ควอนไทล์ 90%" vertex="1">
+          <mxGeometry height="48" width="160" x="10" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_alert_tag" parent="sd_alert_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=17;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;" value="แจ้งเตือนสัปดาห์นั้น" vertex="1">
+          <mxGeometry height="36" width="140" x="20" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ui_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.4;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=20;fontStyle=1;fontColor=#0f172a;spacingTop=8;" value="การแสดงผล (แบบ B)" vertex="1">
+          <mxGeometry height="215" width="190" x="1140" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_mon_icon" parent="sd_ui_box" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNiIgeT0iOCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjI0IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxsaW5lIHgxPSIxOCIgeTE9IjM4IiB4Mj0iMzAiIHkyPSIzOCIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjI0IiB5MT0iMzIiIHgyPSIyNCIgeTI9IjM4IiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMi40Ii8+PGxpbmUgeDE9IjExIiB5MT0iMTYiIHgyPSIzNyIgeTI9IjE2IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtZGFzaGFycmF5PSIzIDIiLz48cG9seWxpbmUgcG9pbnRzPSIxMSwyNiAxNywyMiAyMywyNCAyOSwxNCAzNywyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==;" value="" vertex="1">
+          <mxGeometry height="52" width="52" x="69" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ui_title" parent="sd_ui_box" style="text;html=1;align=center;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=18;fontStyle=1;fontColor=#0f172a;" value="โปรแกรมโลคัล (ออฟไลน์)" vertex="1">
+          <mxGeometry height="28" width="170" x="10" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ui_1" parent="sd_ui_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1;fontColor=#0f172a;" value="กราฟพยากรณ์ + ขอบบน" vertex="1">
+          <mxGeometry height="28" width="160" x="15" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_ui_2" parent="sd_ui_box" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=TH SarabunPSK;fontSize=16;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1;fontColor=#0f172a;" value="ตารางเตือน + ส่งออก CSV" vertex="1">
+          <mxGeometry height="28" width="160" x="15" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_doc_icon" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMjEiIGN5PSIxNSIgcj0iNyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxwYXRoIGQ9Ik04IDQwYzAtOCA1LjUtMTMgMTMtMTNzMTMgNSAxMyAxM3oiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjE2IiByPSI4IiBmaWxsPSIjZTJlOGYwIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzNiIgeTE9IjEyIiB4Mj0iMzYiIHkyPSIyMCIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxsaW5lIHgxPSIzMiIgeTE9IjE2IiB4Mj0iNDAiIHkyPSIxNiIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuMiIvPjwvc3ZnPg==;" value="" vertex="1">
+          <mxGeometry height="56" width="56" x="1408" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_doc_lbl" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=18;fontColor=#0f172a;" value="&lt;b&gt;แพทย์ที่ปรึกษาร่วม&lt;/b&gt;&lt;br&gt;ตรวจผล / รันข้อมูลจริง" vertex="1">
+          <mxGeometry height="44" width="144" x="1364" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_cmp_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.2;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fontColor=#0f172a;spacingTop=6;" value="วิธีเปรียบเทียบ" vertex="1">
+          <mxGeometry height="120" width="190" x="670" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_cmp_icon" parent="sd_cmp_box" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iOCIgeT0iMjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjE2IiBmaWxsPSIjZTJlOGYwIiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjIwIiB5PSIxNCIgd2lkdGg9IjciIGhlaWdodD0iMjQiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMzIiIHk9IjE4IiB3aWR0aD0iNyIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNiIgeTE9IjM4IiB4Mj0iNDIiIHkyPSIzOCIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIuMiIvPjwvc3ZnPg==;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="77" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_cmp_lbl" parent="sd_cmp_box" style="text;html=1;align=center;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#0f172a;" value="Naïve · Croston · IMAPA&lt;br&gt;Linear Regression · LightGBM" vertex="1">
+          <mxGeometry height="42" width="180" x="5" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_eval_box" parent="1" style="rounded=1;arcSize=6;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.2;fillColor=#ffffff;html=1;verticalAlign=top;fontFamily=TH SarabunPSK;fontSize=19;fontStyle=1;fontColor=#0f172a;spacingTop=6;" value="การวัดผล" vertex="1">
+          <mxGeometry height="120" width="180" x="910" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_eval_icon" parent="sd_eval_box" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMTYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyLjQiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMCIgZmlsbD0iI2UyZThmMCIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjQiIGZpbGw9IiMxZTI5M2IiLz48L3N2Zz4=;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="72" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_eval_lbl" parent="sd_eval_box" style="text;html=1;align=center;verticalAlign=middle;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#0f172a;" value="MASE · wMAPE · RMSSE · bias&lt;br&gt;coverage · pinball · recall · precision" vertex="1">
+          <mxGeometry height="42" width="172" x="4" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e1" edge="1" parent="1" source="sd_in_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;" target="sd_prep_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e2" edge="1" parent="1" source="sd_prep_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;" target="sd_fc_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e3" edge="1" parent="1" source="sd_fc_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;" target="sd_alert_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e4" edge="1" parent="1" source="sd_alert_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;" target="sd_ui_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e6" edge="1" parent="1" source="sd_ui_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="sd_doc_icon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e7" edge="1" parent="1" source="sd_fc_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#1e293b;labelBackgroundColor=#ffffff;" target="sd_cmp_box" value="เทียบผล">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e8" edge="1" parent="1" source="sd_alert_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#1e293b;labelBackgroundColor=#ffffff;" target="sd_eval_box" value="ประเมินผล">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e9" edge="1" parent="1" source="sd_doc_lbl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#1e293b;labelBackgroundColor=#ffffff;" target="sd_in_box" value="ข้อมูลจริง / ผลตอบกลับ">
+          <mxGeometry relative="1" x="0.15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1436" y="1095" />
+              <mxPoint x="200" y="1095" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="สถาปัตยกรรมระบบ" id="architecture">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ext_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#232f3e;strokeWidth=1.2;" value="" vertex="1"><mxGeometry x="20" y="60" width="150" height="315" as="geometry" /></mxCell>
+        <mxCell id="ext_badge" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjMjMyRjNFIi8+PGVsbGlwc2UgY3g9IjEyIiBjeT0iOCIgcng9IjYiIHJ5PSIyLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNiA4djhjMCAxLjQgMi43IDIuNCA2IDIuNHM2LTEgNi0yLjRWOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="20" y="60" width="24" height="24" as="geometry" /></mxCell>
+        <mxCell id="ext_title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#232f3e;verticalAlign=middle;" value="&lt;b&gt;Data Sources&lt;/b&gt;" vertex="1"><mxGeometry x="48" y="60" width="118" height="24" as="geometry" /></mxCell>
+        <mxCell id="m_syn" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjM0Y4NjI0Ii8+PGVsbGlwc2UgY3g9IjI4IiBjeT0iMTciIHJ4PSIxMyIgcnk9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48cGF0aCBkPSJNMTUgMTd2MjJjMCAyLjggNS44IDUgMTMgNXMxMy0yLjIgMTMtNVYxNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0xNSAyNGMwIDIuOCA1LjggNSAxMyA1czEzLTIuMiAxMy01IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHBhdGggZD0iTTE1IDMxYzAgMi44IDUuOCA1IDEzIDVzMTMtMi4yIDEzLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4=;" value="" vertex="1"><mxGeometry x="67" y="102" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_syn_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Synthetic Data&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;ข้อมูลจำลอง 4 กลุ่ม&lt;/font&gt;" vertex="1"><mxGeometry x="27" y="162" width="136" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_hosp" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjM0Y4NjI0Ii8+PHBhdGggZD0iTTE2IDExaDE2bDggOHYyNkgxNnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzIgMTF2OGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMjEiIHk9IjI0IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48bGluZSB4MT0iMjEiIHkxPSIyOSIgeDI9IjM1IiB5Mj0iMjkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMjEiIHkxPSIzNCIgeDI9IjM1IiB5Mj0iMzQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMjgiIHkxPSIyNCIgeDI9IjI4IiB5Mj0iMzgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L3N2Zz4=;" value="" vertex="1"><mxGeometry x="67" y="232" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_hosp_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Hospital Data&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;ไฟล์ CSV / Excel&lt;/font&gt;" vertex="1"><mxGeometry x="27" y="292" width="136" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_doc" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PGNpcmNsZSBjeD0iMjQiIGN5PSIxOCIgcj0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjMyRjNFIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxwYXRoIGQ9Ik05IDQ2YzAtOSA2LjUtMTUgMTUtMTVzMTUgNiAxNSAxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjMyRjNFIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSIxOCIgcj0iOSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMjMyRjNFIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxsaW5lIHgxPSI0MiIgeTE9IjEzIiB4Mj0iNDIiIHkyPSIyMyIgc3Ryb2tlPSIjMjMyRjNFIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjM3IiB5MT0iMTgiIHgyPSI0NyIgeTI9IjE4IiBzdHJva2U9IiMyMzJGM0UiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=;" value="" vertex="1"><mxGeometry x="67" y="560" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_doc_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;แพทย์ที่ปรึกษาร่วม&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;ผู้ทดสอบข้อมูลจริง&lt;/font&gt;" vertex="1"><mxGeometry x="25" y="620" width="140" height="44" as="geometry" /></mxCell>
+        <mxCell id="sys_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#545b64;strokeWidth=1.2;" value="" vertex="1"><mxGeometry x="230" y="36" width="1110" height="696" as="geometry" /></mxCell>
+        <mxCell id="sys_badge" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiBmaWxsPSIjMjMyRjNFIi8+PHRleHQgeD0iMTQiIHk9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIj5ORjwvdGV4dD48L3N2Zz4=;" value="" vertex="1"><mxGeometry x="230" y="36" width="28" height="28" as="geometry" /></mxCell>
+        <mxCell id="sys_title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=19;fontColor=#232f3e;verticalAlign=middle;" value="&lt;b&gt;NarcoForecast&lt;/b&gt; &lt;font color=&quot;#545b64&quot;&gt;(Local Offline Python)&lt;/font&gt;" vertex="1"><mxGeometry x="264" y="38" width="360" height="26" as="geometry" /></mxCell>
+        <mxCell id="zone1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0073bb;strokeWidth=1.2;dashed=1;dashPattern=4 3;" value="" vertex="1"><mxGeometry x="260" y="82" width="1050" height="410" as="geometry" /></mxCell>
+        <mxCell id="z1_badge" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjMDA3M0JCIi8+PHBhdGggZD0iTTggNnYxM004IDdoOWwtMiAzLjVMMTcgMTRIOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="260" y="82" width="24" height="24" as="geometry" /></mxCell>
+        <mxCell id="z1_title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#0073bb;verticalAlign=middle;" value="&lt;b&gt;Core Pipeline &amp;amp; Experiment&lt;/b&gt;" vertex="1"><mxGeometry x="290" y="82" width="260" height="24" as="geometry" /></mxCell>
+        <mxCell id="prep_layer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;" value="" vertex="1"><mxGeometry x="290" y="120" width="635" height="140" as="geometry" /></mxCell>
+        <mxCell id="prep_v" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=14;fontColor=#64748b;rotation=90;verticalAlign=middle;" value="Prep Layer" vertex="1"><mxGeometry x="872" y="210" width="76" height="22" as="geometry" /></mxCell>
+        <mxCell id="m_week" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjOEM0RkZGIi8+PHJlY3QgeD0iMTMiIHk9IjE2IiB3aWR0aD0iMzAiIGhlaWdodD0iMjciIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGxpbmUgeDE9IjEzIiB5MT0iMjQiIHgyPSI0MyIgeTI9IjI0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGxpbmUgeDE9IjIxIiB5MT0iMTIiIHgyPSIyMSIgeTI9IjE5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iMzUiIHkxPSIxMiIgeDI9IjM1IiB5Mj0iMTkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjE5IiB5PSIyOSIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjI2IiB5PSIyOSIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjMzIiB5PSIyOSIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjE5IiB5PSIzNSIgd2lkdGg9IjUiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjI2IiB5PSIzNSIgd2lkdGg9IjUiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="320" y="138" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_week_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Weekly Agg&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;รวมสัปดาห์ + เติมศูนย์&lt;/font&gt;" vertex="1"><mxGeometry x="284" y="198" width="128" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_stock" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjOEM0RkZGIi8+PHBhdGggZD0iTTEyIDE1aDMyTDMyIDI5djEybC04LTR2LTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="464" y="138" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_stock_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Stockout Filter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;แยกสัปดาห์ยาหมด&lt;/font&gt;" vertex="1"><mxGeometry x="428" y="198" width="128" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_adi" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjOEM0RkZGIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIyOCIgcj0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxjaXJjbGUgY3g9IjM5IiBjeT0iMTgiIHI9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjM4IiByPSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PHBhdGggZD0iTTIwIDI4aDdsOC05TTI3IDI4bDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="608" y="138" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_adi_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;ADI–CV² Router&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;จัดกลุ่มรูปแบบยา&lt;/font&gt;" vertex="1"><mxGeometry x="572" y="198" width="128" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_roll" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjOEM0RkZGIi8+PGxpbmUgeDE9IjExIiB5MT0iMzYiIHgyPSI0NSIgeTI9IjM2IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI0MCwzMSA0NSwzNiA0MCw0MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTMiIHk9IjE3IiB3aWR0aD0iMTQiIGhlaWdodD0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48cmVjdCB4PSIyOSIgeT0iMTciIHdpZHRoPSI5IiBoZWlnaHQ9IjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMyAyIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="752" y="138" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_roll_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Rolling Origin&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;แบ่งข้อมูลตามเวลา&lt;/font&gt;" vertex="1"><mxGeometry x="716" y="198" width="128" height="44" as="geometry" /></mxCell>
+        <mxCell id="model_layer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;" value="" vertex="1"><mxGeometry x="290" y="302" width="635" height="174" as="geometry" /></mxCell>
+        <mxCell id="model_v" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=14;fontColor=#64748b;rotation=90;verticalAlign=middle;" value="Model Layer" vertex="1"><mxGeometry x="872" y="420" width="76" height="22" as="geometry" /></mxCell>
+        <mxCell id="primary_sub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ed7100;strokeWidth=1;dashed=1;dashPattern=4 3;verticalAlign=top;align=left;spacingLeft=6;spacingTop=3;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#ed7100;" value="Primary Models" vertex="1"><mxGeometry x="312" y="316" width="318" height="146" as="geometry" /></mxCell>
+        <mxCell id="m_ses" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjRUQ3MTAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTMsNDEgMTMsMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjEzLDQxIDQ0LDQxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYgMzMgUTI0IDMxIDMwIDI0IFQ0MiAxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIzMyIgcj0iMi41IiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSIyNCIgcj0iMi41IiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSIxOCIgcj0iMi41IiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="362" y="344" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_ses_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;SES&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;Smooth / Erratic&lt;/font&gt;" vertex="1"><mxGeometry x="330" y="404" width="120" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_tsb" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjRUQ3MTAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTMsNDEgMTMsMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjEzLDQxIDQ0LDQxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxNyIgeT0iMjgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iMjciIGN5PSIzOSIgcj0iMi4yIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzIiIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSIyMyIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iMzkiIHI9IjIuMiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="522" y="344" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_tsb_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;TSB&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;Intermittent / Lumpy&lt;/font&gt;" vertex="1"><mxGeometry x="486" y="404" width="128" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_alert" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjRUQ3MTAwIi8+PHBhdGggZD0iTTI4IDEzYTEwIDEwIDAgMCAwLTEwIDEwdjlsLTQgNHYyaDI4di0ybC00LTR2LTlhMTAgMTAgMCAwIDAtMTAtMTB6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI0IDM4YTQgNCAwIDAgMCA4IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIyOCIgeTE9IjkiIHgyPSIyOCIgeTI9IjEzIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=;" value="" vertex="1"><mxGeometry x="752" y="344" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_alert_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Quantile Alert&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;ขอบบนควอนไทล์ 90%&lt;/font&gt;" vertex="1"><mxGeometry x="712" y="404" width="136" height="44" as="geometry" /></mxCell>
+        <mxCell id="eval_layer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;" value="" vertex="1"><mxGeometry x="965" y="120" width="320" height="356" as="geometry" /></mxCell>
+        <mxCell id="eval_v" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=14;fontColor=#64748b;rotation=90;verticalAlign=middle;" value="Eval Layer" vertex="1"><mxGeometry x="1232" y="286" width="76" height="22" as="geometry" /></mxCell>
+        <mxCell id="m_bench" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjM0I0OENDIi8+PHJlY3QgeD0iMTMiIHk9IjI3IiB3aWR0aD0iNyIgaGVpZ2h0PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxyZWN0IHg9IjI0LjUiIHk9IjE2IiB3aWR0aD0iNyIgaGVpZ2h0PSIyNiIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjM2IiB5PSIyMiIgd2lkdGg9IjciIGhlaWdodD0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48bGluZSB4MT0iMTAiIHkxPSI0MiIgeDI9IjQ2IiB5Mj0iNDIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48L3N2Zz4=;" value="" vertex="1"><mxGeometry x="1085" y="138" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_bench_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Benchmark Models&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;Naïve · Croston · IMAPA&lt;br&gt;Linear Regression · LightGBM&lt;/font&gt;" vertex="1"><mxGeometry x="1003" y="198" width="220" height="58" as="geometry" /></mxCell>
+        <mxCell id="m_eval" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjM0I0OENDIi8+PGNpcmNsZSBjeD0iMjgiIGN5PSIyOCIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48Y2lyY2xlIGN4PSIyOCIgY3k9IjI4IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjMuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="1085" y="344" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_eval_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Evaluation Metrics&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;MASE · wMAPE · RMSSE · bias&lt;br&gt;coverage · pinball · recall · precision&lt;/font&gt;" vertex="1"><mxGeometry x="995" y="404" width="236" height="58" as="geometry" /></mxCell>
+        <mxCell id="zone2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0073bb;strokeWidth=1.2;dashed=1;dashPattern=4 3;" value="" vertex="1"><mxGeometry x="260" y="522" width="1050" height="192" as="geometry" /></mxCell>
+        <mxCell id="z2_badge" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjMDA3M0JCIi8+PHBhdGggZD0iTTggNnYxM004IDdoOWwtMiAzLjVMMTcgMTRIOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="260" y="522" width="24" height="24" as="geometry" /></mxCell>
+        <mxCell id="z2_title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=17;fontColor=#0073bb;verticalAlign=middle;" value="&lt;b&gt;Local Application (Offline)&lt;/b&gt;" vertex="1"><mxGeometry x="290" y="522" width="260" height="24" as="geometry" /></mxCell>
+        <mxCell id="m_pdpa" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjOEM0RkZGIi8+PHBhdGggZD0iTTI4IDExbDE0IDV2MTFjMCA5LTYgMTUtMTQgMTgtOC0zLTE0LTktMTQtMThWMTZ6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMjIsMjggMjYsMzIgMzUsMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="332" y="560" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_pdpa_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;PDPA Filter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;ตัด HN / ผู้เบิกออก&lt;/font&gt;" vertex="1"><mxGeometry x="295" y="620" width="130" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_dash" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjRTcxNTdCIi8+PHJlY3QgeD0iMTEiIHk9IjE0IiB3aWR0aD0iMzQiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGxpbmUgeDE9IjIxIiB5MT0iNDMiIHgyPSIzNSIgeTI9IjQzIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iMjgiIHkxPSIzNyIgeDI9IjI4IiB5Mj0iNDMiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiLz48cG9seWxpbmUgcG9pbnRzPSIxNiwzMCAyMiwyNSAyOCwyNyAzNCwxOSA0MCwyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="576" y="560" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_dash_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Local Dashboard&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;Streamlit (ออฟไลน์)&lt;/font&gt;" vertex="1"><mxGeometry x="534" y="620" width="140" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_chart" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjRTcxNTdCIi8+PHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMzIiIGhlaWdodD0iMzAiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGxpbmUgeDE9IjEyIiB5MT0iMjIiIHgyPSI0NCIgeTI9IjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxNyIgeTE9IjI4IiB4Mj0iMzkiIHkyPSIyOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxNyIgeTE9IjM0IiB4Mj0iMzMiIHkyPSIzNCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzQiIHI9IjIuMiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==;" value="" vertex="1"><mxGeometry x="830" y="560" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_chart_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;Chart &amp; Alerts&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;กราฟ + ตารางเตือน&lt;/font&gt;" vertex="1"><mxGeometry x="788" y="620" width="140" height="44" as="geometry" /></mxCell>
+        <mxCell id="m_exp" parent="1" style="shape=image;html=1;verticalAlign=middle;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBmaWxsPSIjM0Y4NjI0Ii8+PHBhdGggZD0iTTE1IDEyaDE2bDggOHYyNEgxNXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzEgMTJ2OGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGxpbmUgeDE9IjI3IiB5MT0iMjQiIHgyPSIyNyIgeTI9IjM3IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIyMiwzMiAyNywzNyAzMiwzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+;" value="" vertex="1"><mxGeometry x="1085" y="560" width="56" height="56" as="geometry" /></mxCell>
+        <mxCell id="m_exp_l" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=TH SarabunPSK;fontSize=16;fontColor=#232f3e;" value="&lt;b&gt;CSV Export&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#545b64&quot;&gt;ส่งออกไฟล์ผลสรุป&lt;/font&gt;" vertex="1"><mxGeometry x="1043" y="620" width="140" height="44" as="geometry" /></mxCell>
+        <mxCell id="e_syn" edge="1" parent="1" source="m_syn" target="m_week" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Simulated Data"><mxGeometry x="0.1" relative="1" as="geometry"><Array as="points"><mxPoint x="200" y="130" /><mxPoint x="200" y="166" /></Array><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="e_hosp" edge="1" parent="1" source="m_hosp" target="m_pdpa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.22;entryPerimeter=0;" value="Raw CSV"><mxGeometry x="-0.2" relative="1" as="geometry"><Array as="points"><mxPoint x="196" y="260" /><mxPoint x="196" y="572" /></Array><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="e_doc" edge="1" parent="1" source="m_doc" target="m_pdpa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="อัปโหลด / รันในเครื่อง"><mxGeometry x="-0.32" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="e_p1" edge="1" parent="1" source="m_week" target="m_stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_p2" edge="1" parent="1" source="m_stock" target="m_adi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_p3" edge="1" parent="1" source="m_adi" target="m_roll" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pm" edge="1" parent="1" source="prep_layer" target="primary_sub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=0.285;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" value="Weekly Series"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pb" edge="1" parent="1" source="m_roll" target="m_bench" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Train / Test"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_ma" edge="1" parent="1" source="primary_sub" target="m_alert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.426;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Forecast + Bound"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_ae" edge="1" parent="1" source="m_alert" target="m_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Evaluate"><mxGeometry x="0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="e_be" edge="1" parent="1" source="m_bench_l" target="m_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" value="Compare"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_l1" edge="1" parent="1" source="m_pdpa" target="m_dash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Clean Data"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_l2" edge="1" parent="1" source="m_dash" target="m_chart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Render"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_l3" edge="1" parent="1" source="m_chart" target="m_exp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" value="Export"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_run" edge="1" parent="1" source="m_dash" target="model_layer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;startArrow=block;startFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.494;entryY=1;entryPerimeter=0;" value="Run Core Pipeline"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_fb" edge="1" parent="1" source="m_exp_l" target="m_doc_l" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232f3e;strokeWidth=1.2;dashed=1;dashPattern=5 4;fontFamily=TH SarabunPSK;fontSize=15;fontColor=#232f3e;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" value="Summary Feedback (ไม่มีข้อมูลดิบ)"><mxGeometry x="0.05" relative="1" as="geometry"><Array as="points"><mxPoint x="1113" y="756" /><mxPoint x="95" y="756" /></Array><mxPoint as="offset" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
