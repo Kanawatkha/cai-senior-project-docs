@@ -56,7 +56,7 @@
 
 ### รายงานและแผนภาพ
 
-- `report/สอบหัวข้อโครงงาน.md` (สร้าง 2026-12-10): ร่างข้อความบทที่ 1 ถึงบรรณานุกรม (ตอนนี้มีเฉพาะหัวข้อ บทที่ 1 มี 4 หัวข้อ รวมประโยชน์ไว้ท้าย 1.2; บทที่ 2–3 หัวข้อย่อยยังเป็นตัวแทน ก ข ค)
+- `report/สอบหัวข้อโครงงาน.md` (อัปเดต 2026-12-20): วางโครงหัวข้อระดับ 2 ครบทั้ง 3 บทแล้ว (บทที่ 1: 4 หัวข้อ, บทที่ 2: 5 หัวข้อ, บทที่ 3: 6 หัวข้อ) พร้อม **บรรณานุกรม APA 7th ครบ 35 แหล่ง** (ไทย 6 + อังกฤษ 29, ตรวจลิงก์ใช้งานได้ครบ 35/35) รอเริ่มร่างเนื้อหาทีละบท
 - `report/สอบหัวข้อโครงงาน.docx`: โครงเล่มพร้อมปก 3 หน้า, หน้าอนุมัติ, ส่วนนำ ก ข ค, สารบัญอัตโนมัติ (Heading 1–3), ขอบหน้า A4 ตามคู่มือ PIM (ยังไม่มีเนื้อหา, ชื่อบนปกยังเป็นตัวอย่าง, บท 1 ยังเป็น 5 หัวข้อผู้ใช้จะแก้เองตอนวางเนื้อหา)
 - `report/figures/overview.drawio` (ปรับปรุง 2026-12-20, **1 หน้าหลัก** ชื่อ **`System Architecture`**, ผ่าน `check_drawio.py`): ส่งออกเป็น [`report/figures/architecture-v2.png`](report/figures/architecture-v2.png) สไตล์ AWS Open-Canvas ครบทั้ง 4 Data Regimes + 5 ส่วน + สายข้อมูลจริงครบวงจร
 - ฟอนต์ **TH SarabunPSK** ติดตั้งแบบทุกผู้ใช้แล้ว (`C:\Windows\Fonts`, รายละเอียดการแก้ EFS อยู่ใน skill `drawio-diagrams`)
@@ -106,7 +106,6 @@
 3. **เตรียมรูปลงเล่มรายงาน (ตอนวางลง Word):** เจนแผนภาพขาว-ดำทางการ (ISO 5807) ฉบับ v2 สำหรับบทที่ 1/3 ตามกฎใน `drawio-diagrams/SKILL.md` และเตรียม `architecture-v2.png`
 4. **งานค้างเล็ก ๆ (ผู้ใช้เป็นผู้สั่ง):**
    - บันทึกผลประเมินหัวข้อและคำตอบเพิ่มจากหมอเมื่อได้รับ
-   - เพิ่มแนวระดับภาษาทางการ (ภาษาราชการ) ลง skill `academic-report-writing`
    - แก้ `report/สอบหัวข้อโครงงาน.docx` ต้องถามผู้ใช้ก่อนทุกครั้ง
 
 ---
@@ -143,7 +142,7 @@
   - `report/สอบหัวข้อโครงงาน.md`: โครงหัวข้อบทที่ 1–3 และบรรณานุกรม
   - `report/สอบหัวข้อโครงงาน.docx`: โครงเล่ม Word จัด section เลขหน้า/สารบัญ/Heading 1–2/ขอบหน้า A4 แล้ว *(ยังเหลือ: ใส่ชื่อโครงงานจริงบนปก, หัวข้อย่อยจริงบท 2–3, ตั้งค่า Heading 3 เป็น TH SarabunPSK, ป้าย Caption "รูปที่"/"ตารางที่", หน้าบรรณานุกรม, ชื่อกรรมการในหน้าอนุมัติ, เนื้อหาบท 1–3)*
   - `report/figures/overview.drawio` (1 หน้า `System Architecture`) + `report/figures/architecture-v2.png` (ผ่าน `check_drawio.py`)
-- **Skills & Reference:** `.claude/skills/academic-report-writing` (สรุปคู่มือ PIM 58 หน้า), `.claude/skills/drawio-diagrams` (แนวทาง ISO 5807 ขาว-ดำ + AWS Open-Canvas + `check_drawio.py` + บทเรียน EFS), และ `reference/senior-examples/text/` (ถอดรายงานรุ่นพี่ 2 เล่มเป็น md รายบท)
+- **Skills & Reference:** `.claude/skills/academic-report-writing` (สรุปคู่มือ PIM 58 หน้า), `.claude/skills/thai-academic-prose` (ศิลปะการเขียนภาษาวิชาการไทยระดับแบบแผน & ต้าน AI Slop สกัดจากเปเปอร์ไทย 7 + นานาชาติ Q1 33 เรื่อง), `.claude/skills/drawio-diagrams` (แนวทาง ISO 5807 ขาว-ดำ + เช็กลิสต์ลง Word + AWS Open-Canvas + `check_drawio.py` + บทเรียน EFS), และ `reference/senior-examples/text/` (ถอดรายงานรุ่นพี่ 2 เล่มเป็น md รายบท)
 - **Git & Privacy:** repo public `https://github.com/Kanawatkha/cai-senior-project-docs.git` (branch `main`; โค้ดโครงงานจะแยก repo ใหม่ในภาค 2) · `.gitignore` กัน `research/papers/`, `submission/*.pdf` (ยกเว้นต้นฉบับเปล่า), `reference/07 Genetic Algorithms.pptx`, `private/`, `.licenses/`, `.$*.bkp`, `.$*.dtmp`
 - **บทเรียนเทคนิค:** ใช้ PyMuPDF แทน `pdftotext` กับภาษาไทย (สระอำหาย), รัน Python กับภาษาไทยด้วย `python -I -X utf8`, ส่งออก `draw.io.exe` บน PowerShell 5.1 ด้วย `Start-Process -Wait`
 
