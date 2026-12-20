@@ -33,10 +33,10 @@
 |---|---|---|
 | `report/สอบหัวข้อโครงงาน.docx` | **ไฟล์งานหลัก** ตอนนี้เป็นโครงเปล่า: ปก 3 หน้า หน้าอนุมัติ บทคัดย่อ Abstract กิตติกรรมประกาศ สารบัญ และบท 1-3 (หัวข้อย่อยยังเป็นตัวแทน ยังไม่มีเนื้อหา) | ได้ เมื่อผู้ใช้สั่ง |
 | `report/สอบหัวข้อโครงงาน.md` | **ร่างข้อความรายงาน** บทที่ 1 ถึงบรรณานุกรม ไม่มีปกและสารบัญ Claude เจนข้อความลงที่นี่ ผู้ใช้คัดลอกลง Word เอง เลขหัวข้อใส่ไว้ให้อ่านง่าย (Word ใส่เลขอัตโนมัติ) | ได้ เมื่อผู้ใช้สั่ง |
-| `report/figures/` | ภาพของรายงาน เช่น `overview.drawio` (3 หน้า) และภาพส่งออก `overview.png`, `plan-overview.png`, `architecture.png` (NarcoForecast v2: 5 ส่วน 15 โมดูล `.py` + 2 Data Sources) | ได้ เมื่อผู้ใช้สั่ง |
+| `report/figures/` | ภาพของรายงาน เช่น `overview.drawio` (4 หน้า) และภาพส่งออก `overview.png`, `plan-overview.png`, `architecture.png` (หน้า 3 เดิม), `architecture-v2.png` (หน้า 4 `สถาปัตยกรรมระบบ 2` — ตัวหลักรวมภาพรวมสไตล์ AWS Open-Canvas) | ได้ เมื่อผู้ใช้สั่ง |
 | `private/` | บันทึกส่วนตัวและ log แชทดิบ (เช่น `doctor-chat-log.txt`) **อยู่ใน `.gitignore` ห้ามขึ้น repo สาธารณะ** | อ่านประกอบได้ |
 | `PROJECT_STATUS.md` | สถานะและการตัดสินใจ รวมวิธีค้นงานวิจัยด้วยบราวเซอร์ | ได้ เมื่อผู้ใช้สั่ง |
-| `research/` | ผลค้นคว้าและวรรณกรรม เช่น `literature-sweep.md` (กวาดค้น Phase 1), `literature-screening.md` (คัดกรอง 126 แหล่งย่อย), `literature-extraction.md` (ตารางสกัด 6 ช่องจาก PDF เต็ม 43/43 ไฟล์), `project-scope.md`, `forecast-methods.md`, `topic-candidates.md` (PDF ต้นฉบับเก็บใน `research/papers/` แยก `01_relevant/`, `02_uncertain/`, `03_not_relevant/` อยู่ใน `.gitignore`) | ได้ เมื่อผู้ใช้สั่ง |
+| `research/` | คลังวรรณกรรมและดีไซน์ฉบับล่าสุด (ล้างไฟล์เก่าแล้ว 2026-12-20 เหลือ 5 ไฟล์หลัก): `literature-screening.md` (คลังอ้างอิงรวมศูนย์ 126 แหล่งย่อยพร้อมลิงก์/DOI และสถานะ PDF), `literature-extraction.md` (ตารางสกัด 6 ช่อง 43/43 PDF), `system-design.md` (เอกสารออกแบบ NarcoForecast v2 และไดอะแกรม), `literature-sweep.md`, `project-scope.md` (หลักฐานฉบับส่งฟอร์ม) · PDF ต้นฉบับเก็บใน `research/papers/` อยู่ใน `.gitignore` | ได้ เมื่อผู้ใช้สั่ง |
 | `submission/CEAI-P1-01_Project_Proposal_Fillable.pdf` | แบบเสนอหัวข้อ 2 หน้า ผู้ใช้ต้องกรอกและลงนาม ฉบับที่กรอกและลงนามแล้ว (ส่งแล้ว 2026-11-02) และ PDF อื่นที่มีชื่อหน่วยงานเก็บใน `submission/` แต่อยู่ใน `.gitignore` ไม่ขึ้น repo | อย่ากรอกแทนผู้ใช้ |
 | `reference/` | **อ่านอย่างเดียวทั้งโฟลเดอร์ ห้ามแก้** | ห้าม |
 | `reference/Work_writing_guide2657.pdf` | คู่มือเขียนรายงานเชิงวิชาการ PIM (ต้นฉบับ) | ห้าม |
