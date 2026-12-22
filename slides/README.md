@@ -28,7 +28,7 @@
 ---
 
 ## 4. ไฟล์อ้างอิงใน Repo ที่หยิบไปใช้ได้
-- เนื้อหารายงานฉบับเต็ม 3 บท + บรรณานุกรม: [`../report/สอบหัวข้อโครงงาน.md`](../report/สอบหัวข้อโครงงาน.md)
+- เนื้อหารายงานฉบับเต็ม 3 บท + บรรณานุกรม: [`../report/[Report] ระบบพยากรณ์และแจ้งเตือนยาเสพติดประเภท 2.md`](../report/%5BReport%5D%20ระบบพยากรณ์และแจ้งเตือนยาเสพติดประเภท%202.md)
 - แผนภาพสถาปัตยกรรมระบบแบบสี (สไตล์ AWS ไอคอน — เหมาะนำมาปรับใช้ในสไลด์): [`../report/figures/architecture-v2.png`](../report/figures/architecture-v2.png)
 - แผนภาพและผังงานฉบับทางการ (ขาว–ดำ): [`../report/figures/fig3-1-architecture.png`](../report/figures/fig3-1-architecture.png), [`fig3-2-prep-forecast.png`](../report/figures/fig3-2-prep-forecast.png), [`fig3-3-offline-app.png`](../report/figures/fig3-3-offline-app.png)
 - โลโก้สถาบัน: [`../assets/Logo PIM 2016-01.png`](../assets/Logo%20PIM%202016-01.png)
