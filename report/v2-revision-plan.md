@@ -336,3 +336,17 @@
 ### E4. Style B (APA 7th / Q1 Three-Line Tables) & Chapter-End Balance
 - [ ] Upgrade all 8 tables (`ตารางที่ 1–8`) to **APA 7th / Q1 Three-Line style** (`1 pt` top/bottom black borders, `0.75 pt` header divider, subtle `#F5F5F5` header fill, zero vertical borders, ultra-light `#D9D9D9` horizontal row hairlines).
 - [ ] Tune compact height on Table 2 (`vpad=26`) and chapter-end spacing so Ch. 1–3 finish with balanced, well-filled pages and zero 2–3 line trailing pages.
+
+---
+
+## Stage F: Sync Report With Finalized 8-Slide Proposal (`APPROVED — LOCKED`)
+**Status:** **`APPROVED` (2026-12-22)** — Align Ch. 1 and Ch. 3 with finalized slides and `presentation-outline.md` V6 (retain Thai term **`ออฟไลน์`** per user decision; keep co-advisor/hospital anonymous per public-repo rule).
+
+### F1. Domain-Expert Realism Review of Synthetic Data (*Face Validation*)
+- [ ] **`1.3.1` (L53, L55):** State that synthetic data structure and parameters (drug count, zero-demand ratio, dispensing range, anomaly patterns) undergo realism review by the co-advisor physician before model training/testing; sync fallback level 2.
+- [ ] **`3.2.1` (L367) & `3.2.2` (L384):** Describe the face-validation loop with the co-advisor physician and parameter adjustment before experiments; sync fallback level 2.
+- [ ] **`3.4.3` Table 7 (below Table 7):** Add concise note confirming synthetic data realism review by the co-advisor physician prior to experiment execution.
+
+### F2. Core Models (`SES`, `TSB`, `GA`) vs. Extended Benchmarks (`6 วิธี`)
+- [ ] **`1.1` (L27), `1.2.1` (L36), `1.2.2` (L43), `1.3.3` (L65):** Clearly separate primary core models (`SES/TSB`, `GA + SES/TSB`, `GA Standalone`) + minimum baseline `Naïve` (required for `MASE < 1.0`) from the remaining 5 extended benchmarks (`Croston, IMAPA, Simple Average, Linear Regression, LightGBM-Tweedie`) performed as scope extensions when time permits.
+- [ ] **`3.1.1` Table 4 (L353), `3.1.2` (L360), `3.4.1` (L467):** Mirror the exact core vs. extended benchmark distinction consistently across Chapter 3.
